@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavithra Biju</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet, confident creative CV, following the Syntax CV reference closely
+   IDEA   night souk: one full-bleed warm photo, white type, lantern-amber accent
+   PICTURE Pavi's lantern-souk photo (mirrored so she sits right of the name) as the whole hero background; on scroll it slides into a fixed right-hand panel (desktop)
+   COLOUR black ground, white ink, grey #949494 for meta, lantern amber #ffb066 for years, figures and status
+   TYPE   Inter Tight 700/800 (stand-in for Switzer, which Framer offers), uppercase name and labels
+   LAYOUT hero: quote top right, years + name bottom left, title under; below: text column left, photo panel right; phone: one column */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#949494;--line:#3a3a3a;--acc:#ffb066;--pad:clamp(16px,3.9vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+
+/* the photo: full screen at the top, slides to the right half as you scroll (desktop) */
+.photo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#000}
+.photo img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;filter:brightness(.88) saturate(1.05)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.45) 45%,rgba(0,0,0,.1) 70%,rgba(0,0,0,.35)),linear-gradient(0deg,rgba(0,0,0,.8),transparent 40%),linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%);opacity:calc(1 - var(--p,0) * .8)}
+@media(min-width:900px){
+.photo{left:calc(var(--p,0) * 50%)}
+.photo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--p,0);background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 12%,rgba(0,0,0,.35) 38%,transparent 60%),linear-gradient(0deg,#000 0%,rgba(0,0,0,.4) 22%,transparent 45%),linear-gradient(180deg,rgba(0,0,0,.55),transparent 20%)}
+}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--pad);padding:26px var(--pad) 0;font-weight:600;pointer-events:none}
+nav>*{pointer-events:auto}
+.who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.who i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(255,176,102,.18)}
+.who span{color:var(--acc)}
+.nr{display:flex;justify-content:space-between;gap:16px}
+.nr div{display:flex;flex-direction:column;gap:2px}
+.nr a:hover{color:var(--acc)}
+
+/* hero */
+.hero{position:relative;z-index:1;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--pad);padding:0 var(--pad) 28px}
+.hl{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4px}
+.yrs{color:var(--acc);font:700 clamp(24px,3.1vw,40px)/1.08 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-bottom:clamp(20px,5vh,64px)}
+.name{font:800 clamp(56px,8.3vw,190px)/.86 "Inter Tight",sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:0;text-align:right}
+.name span{display:block}
+.title{font-weight:600;margin-top:clamp(24px,4vh,44px)}
+.hr{display:grid;grid-template-rows:auto 1fr auto;padding-top:clamp(110px,17vh,150px)}
+.quote{font-weight:700;text-transform:uppercase;text-align:justify;line-height:1.3;max-width:300px;margin-left:auto;font-size:15px}
+.intro{align-self:end;max-width:360px;margin-left:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:28px}
+.intro h2{font:700 clamp(22px,2vw,28px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0}
+.intro p{color:#d6d6d6;font-size:15px}
+.intro .spec{color:var(--mute);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;line-height:1.6}
+.scroll{display:flex;justify-content:space-between;align-items:center;font-weight:600;max-width:360px;margin-left:auto;width:100%}
+.scroll b{display:block;width:1px;height:28px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.scroll b::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--acc);animation:drip 2s ease-in-out infinite}
+@keyframes drip{to{top:110%}}
+
+/* content column */
+.content{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--pad);padding:0 var(--pad)}
+.col{background:var(--bg);padding:120px var(--pad) 80px;margin:0 calc(-1 * var(--pad))}
+.side{position:relative}
+.top{position:sticky;top:calc(100vh - 60px);display:inline-block;font-weight:600;padding:8px 0}
+.top:hover{color:var(--acc)}
+section{border-top:1px solid var(--line);padding:22px 0 clamp(64px,9vw,120px)}
+.label{font:700 24px/1.2 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:0 0 36px}
+.about p+p{margin-top:16px}
+.about p{max-width:36em}
+.hey{font:700 clamp(24px,2.4vw,32px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--acc);margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;margin-top:40px}
+.facts b{display:block;color:var(--acc);font:700 32px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-bottom:6px}
+.facts span{color:var(--mute);font-size:14px}
+.job+.job{margin-top:64px}
+.meta{color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 0}
+.meta span+span::before{content:"•";margin:0 10px}
+.job h3{font:700 clamp(22px,2vw,26px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:14px 0 22px}
+.job>p{max-width:36em}
+.resp{list-style:none;margin:22px 0 0;padding:0;columns:2;column-gap:28px;color:#cfcfcf;font-size:15px}
+.resp li{break-inside:avoid;padding:6px 0 6px 18px;position:relative}
+.resp li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:1px;background:var(--acc)}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:28px}
+.stats b{display:block;color:var(--acc);font:700 32px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-bottom:6px}
+.stats span{color:var(--mute);font-size:14px}
+.end{color:var(--mute);font-size:14px;padding-top:24px;border-top:1px solid var(--line)}
+
+.edit{position:fixed;right:16px;bottom:16px;z-index:20;font:600 13px "Inter Tight",sans-serif;padding:12px 16px;min-height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.6);color:#fff;cursor:pointer;backdrop-filter:blur(8px)}
+.edit[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc)}
+body.editing [data-e]{outline:1px dashed rgba(255,255,255,.45);outline-offset:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.rise,.scroll b::after{animation:none}html{scroll-behavior:auto}}
+
+/* tablet and phone: photo stays the hero background, content runs full width below */
+@media(max-width:899px){
+.photo{position:absolute;height:min(80svh,720px);bottom:auto}
+.photo img{object-position:60% 50%;top:-16%;height:116%}
+.photo::after{opacity:1;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,.05) 26%,rgba(0,0,0,.05) 50%,#000 97%)}
+.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;padding-top:min(58svh,520px)}
+.hr{display:contents}
+.quote{position:absolute;top:92px;right:var(--pad);max-width:250px;font-size:12.5px}
+.hl{grid-row:1}
+.name{text-align:left;font-size:clamp(56px,19vw,150px)}
+.intro{grid-row:3;margin:0;max-width:none;padding:24px 0 16px}
+.scroll{display:none}
+.content{grid-template-columns:minmax(0,1fr)}
+.col{padding-top:48px}
+.side{display:none}
+nav{background:linear-gradient(rgba(0,0,0,.6),transparent);padding-bottom:16px;position:absolute}
+}
+@media(max-width:560px){
+nav{grid-template-columns:minmax(0,1fr) auto;font-size:14px}
+.nr .tz{display:none}
+.resp{columns:1}
+}
+
+/* ===== stage 2: Worked For, Selected Works, Contact, footer ===== */
+.nr .links{display:flex;flex-direction:row;flex-wrap:wrap;gap:2px 18px;max-width:560px}
+.full{position:relative;z-index:2;background:#000;padding:0 var(--pad)}
+.full>section{border-top:1px solid var(--line);padding:22px 0 clamp(72px,9vw,128px)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px var(--pad);align-items:start;margin-bottom:clamp(32px,4vw,52px)}
+.shead .label{margin:0}
+.shead p{margin:0;color:#cfcfcf;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:99px;background:#fff;color:#000;font-weight:600;font-size:14px;border:0;cursor:pointer;transition:background .25s,transform .35s cubic-bezier(.2,.7,.2,1);white-space:nowrap}
+.btn:hover{background:var(--acc);transform:translateY(-2px)}
+.btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #3a3a3a}
+.btn.ghost:hover{background:#fff;color:#000}
+
+/* worked for */
+.brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.brand{background:#0b0b0b;border:1px solid #1e1e1e;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s}
+.brand:hover{border-color:#3d3d3d}
+.brand.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.brand.feat .bcover{aspect-ratio:auto;min-height:380px;order:-1}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px}
+.plate{background:#fff;border-radius:4px;height:54px;padding:9px 14px;display:flex;align-items:center;max-width:72%}
+.plate img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.plate.txt{font:800 20px/1 "Inter Tight",sans-serif;color:#2f6b3a;letter-spacing:-.02em}
+.bnum{color:var(--mute);font-weight:600;font-size:14px}
+.bcover{display:block;aspect-ratio:16/10;overflow:hidden;background:#141414;position:relative}
+.bcover img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.brand:hover .bcover img{transform:scale(1.04)}
+.bbody{padding:18px 18px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.bbody h3{font:700 clamp(24px,2.2vw,30px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0}
+.bbody p{color:#cfcfcf;font-size:15px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;border:1px solid #333;border-radius:99px;padding:4px 10px;color:#cfcfcf;white-space:nowrap}
+.bbody .btn{margin-top:auto;align-self:flex-start}
+
+/* selected works */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin-bottom:28px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 16px;border-radius:99px;border:1px solid #333;background:transparent;color:#d6d6d6;font:500 14px "Inter Tight",sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip sup{font-size:10px;color:var(--mute);margin-left:4px}
+.chip:hover{border-color:#777;color:#fff}
+.chip[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chip[aria-pressed=true] sup{color:#555}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+.grp{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.grp:first-child{margin-top:0}
+.grp h3{font:700 clamp(20px,2vw,26px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0;text-transform:uppercase}
+.grp span{color:var(--mute);font-size:14px;white-space:nowrap}
+.grp p{grid-column:1/-1;margin:6px 0 0;color:var(--mute);font-size:14px}
+.work{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.thumb{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#141414}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.work:hover .thumb img{transform:scale(1.05)}
+.arr{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),background .3s}
+.arr svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:1.8}
+.work:hover .arr{transform:rotate(45deg);background:var(--acc)}
+.work:hover .arr svg{stroke:#000}
+.wcap{padding-top:12px}
+.wcap b{display:block;font:600 17px/1.25 "Inter Tight",sans-serif}
+.wcap span{display:block;color:var(--mute);font-size:13.5px;margin-top:3px}
+.empty{grid-column:1/-1;border:1px dashed #333;border-radius:6px;padding:28px;color:var(--mute)}
+
+/* project sheet */
+.sheet{position:fixed;inset:0;z-index:40;display:none}
+.sheet.on{display:block}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.7);animation:fd .3s both}
+.panel{position:absolute;top:0;right:0;bottom:0;width:min(920px,100%);background:#0b0b0b;border-left:1px solid #1e1e1e;overflow-y:auto;padding:22px max(20px,3.5vw) 56px;animation:sl .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fd{from{opacity:0}}
+@keyframes sl{from{transform:translateX(48px);opacity:0}}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+.ptop small{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.pnav{display:flex;gap:8px}
+.pnav button{min-width:44px;height:44px;border-radius:99px;border:1px solid #333;background:transparent;color:#fff;font:600 14px "Inter Tight",sans-serif;padding:0 16px;cursor:pointer}
+.pnav button:hover{background:#fff;color:#000}
+.panel h3{font:700 clamp(30px,4vw,48px)/1.02 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0 0 14px}
+.panel .pd{color:#d6d6d6;font-size:16.5px;max-width:62ch;margin:0 0 26px}
+.pmeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;border-top:1px solid #262626;margin-bottom:26px}
+.pmeta div{padding:13px 0;border-bottom:1px solid #262626}
+.pmeta div.w2{grid-column:1/-1}
+.pmeta h4{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.pmeta p{margin:0;font-size:15px}
+.tool{display:inline-block;font-size:13px;padding:4px 10px;border-radius:99px;background:#fff;color:#000;margin:2px 4px 2px 0;white-space:nowrap}
+.tool.q{background:transparent;color:#cfcfcf;box-shadow:inset 0 0 0 1px #3a3a3a}
+.gal{display:grid;gap:12px}
+.gal img{width:100%;height:auto;border-radius:4px;background:#141414}
+.plink{margin:0 0 22px}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.chl{font:700 clamp(36px,4.6vw,66px)/1.02 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0 0 22px;text-wrap:balance}
+.csub{color:#cfcfcf;max-width:34em;margin:0 0 36px}
+.dl{margin:0;border-top:1px solid #262626}
+.dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #262626}
+.dl dt{color:var(--mute);font-size:14px}
+.dl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.dl a{text-decoration:none;border-bottom:1px solid #444;transition:border-color .2s,color .2s}
+.dl a:hover{color:var(--acc);border-color:var(--acc)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;align-content:start;background:#0b0b0b;border:1px solid #1e1e1e;border-radius:8px;padding:clamp(20px,3vw,36px)}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.w2{grid-column:1/-1}
+.fld label{font-size:13px;color:var(--mute)}
+.fld input,.fld textarea{font:16px/1.5 "Inter Tight",sans-serif;color:#fff;background:transparent;border:0;border-bottom:1px solid #3a3a3a;padding:10px 0;outline:none;border-radius:0;transition:border-color .2s}
+.fld textarea{min-height:120px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--acc)}
+form .btn{justify-self:start}
+.fstat{grid-column:1/-1;margin:0;font-size:14px;color:var(--mute);min-height:1.5em}
+.fstat.on{color:#fff;background:#151515;border-left:2px solid var(--acc);padding:12px 14px}
+.fstat a{color:var(--acc)}
+
+/* footer */
+.foot{position:relative;z-index:2;background:#000;border-top:1px solid var(--line);padding:clamp(48px,7vw,96px) var(--pad) 28px}
+.fname{font:800 clamp(52px,11vw,180px)/.86 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:0 0 28px;text-transform:uppercase}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px var(--pad);align-items:end}
+.fgrid p{margin:0 0 4px;color:#cfcfcf}
+.fgrid p:first-child{color:#fff;font-weight:600}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:flex-end}
+.flinks a{font-weight:600}
+.flinks a:hover{color:var(--acc)}
+.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.fbot a:hover{color:#fff}
+
+@media(max-width:1000px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){
+.shead,.cgrid,.fgrid{grid-template-columns:minmax(0,1fr)}
+.brand.feat{display:flex}
+.brand.feat .bcover{aspect-ratio:16/10;min-height:0;order:0}
+.flinks{justify-content:flex-start}
+}
+@media(max-width:640px){
+.works{grid-template-columns:minmax(0,1fr)}
+form,.pmeta{grid-template-columns:minmax(0,1fr)}
+.dl div{grid-template-columns:90px minmax(0,1fr)}
+}
+/* curation-style work cards (matches the Selected Works Curation layout, dark) */
+.works{align-items:start}
+.pics{display:flex;gap:2px;border-radius:6px;overflow:hidden;background:#141414;position:relative}
+.pics>span{min-width:0;overflow:hidden}
+.pics img{width:100%;height:auto;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.work:hover .pics img{transform:scale(1.04)}
+.work.wide{grid-column:span 2}
+@media(max-width:640px){.work.wide{grid-column:auto}}
+
+/* 03. Skills & Tools */
+.sk{padding:22px 0;border-top:1px solid var(--line)}
+.sk:first-of-type{border-top:0;padding-top:0}
+.skh{color:var(--mute);font:600 13px/1.4 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px}
+.pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pills li{border:1px solid #3a3a3a;border-radius:99px;padding:7px 14px;font-size:15px;font-weight:500}
+.pills li:hover{border-color:var(--acc);color:var(--acc)}
+.sk .resp{margin-top:0}
+
+
+
+/* Worked For collage: one image per brand, two per row */
+.brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ctile{position:relative;display:block;overflow:hidden;border-radius:6px;background:#141414;aspect-ratio:4/3}
+.ctile.wide{grid-column:1/-1;aspect-ratio:21/9}
+.ctile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.ctile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.82));transition:opacity .4s}
+.ctile:hover img{transform:scale(1.05)}
+.cnum{position:absolute;top:14px;left:16px;z-index:1;font-weight:600;font-size:13px;color:#fff;mix-blend-mode:difference}
+.cinfo{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:flex;flex-direction:column;gap:4px}
+.cinfo b{font:700 clamp(20px,2vw,28px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.cinfo small{color:#cfcfcf;font-size:13px}
+.cinfo em{font-style:normal;font-weight:600;font-size:13px;color:var(--acc);display:flex;align-items:center;gap:6px;margin-top:4px}
+.cinfo em svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:1.6}
+.ctile:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:640px){.brands{gap:8px}.ctile{aspect-ratio:1}.ctile.wide{aspect-ratio:16/10}.cinfo small{display:none}.cinfo{left:12px;right:12px;bottom:12px}.cinfo b{font-size:17px}}
+.ctile.fit{background:#0d0d0d;aspect-ratio:2/1}.ctile.fit img{object-fit:cover;padding:0}.ctile.fit::after{background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.85))}
+
+@media(max-width:700px){
+nav{grid-template-columns:minmax(0,1fr)!important;gap:10px;padding-top:18px}
+.nr{justify-content:flex-start}
+.nr .links{max-width:none;flex-wrap:nowrap;overflow-x:auto;gap:16px;font-size:13px;scrollbar-width:none}
+.nr .links::-webkit-scrollbar{display:none}
+.nr .links a{white-space:nowrap}
+.quote{top:112px!important}
+}
+.about p:not(.hey),.job>p{max-width:none;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.label{color:var(--acc)}
+.fx .ctile{opacity:0;transform:translateY(40px) scale(.98);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.fx .ctile.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fx .ctile{opacity:1;transform:none;transition:none}}
+.works{grid-template-columns:repeat(2,minmax(0,1fr))!important}.work.wide{grid-column:auto!important}@media(max-width:640px){.works{gap:24px 10px}.wcap b{font-size:14px}.wcap span{font-size:12px}}
+.grp h3{color:var(--acc)}
+.cinfo em{align-self:flex-start;background:var(--acc);color:#000!important;font-size:15px!important;font-weight:700;padding:9px 16px;border-radius:999px;gap:10px!important;margin-top:8px;box-shadow:0 4px 14px rgba(0,0,0,.45)}.cinfo em svg{width:16px!important;height:16px!important;stroke-width:2.4!important}.ctile:hover .cinfo em{background:#fff}@media(max-width:700px){.cinfo em{font-size:13px!important;padding:7px 12px}.cinfo em svg{width:13px!important;height:13px!important}}section{padding:18px 0 clamp(36px,4.5vw,56px)!important}.job+.job{margin-top:36px!important}.job h3{margin:10px 0 14px!important}.about p+p{margin-top:12px}.grp{margin-top:12px!important}.works{gap:16px 10px!important}.col{padding-bottom:40px!important}.works{grid-auto-rows:4px!important;row-gap:0!important;column-gap:10px!important;align-items:start}.works>*{align-self:start}.shead{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin-bottom:clamp(20px,2.5vw,32px)!important}.shead p{font-style:italic;text-align:left;justify-self:start}h2.label{font-size:29px!important}@media(max-width:700px){h2.label{font-size:26px!important}}p.title{font-size:clamp(18px,1.7vw,24px)!important;letter-spacing:-.005em}p.title{text-transform:uppercase;letter-spacing:.01em!important}#experience{padding-bottom:28px!important}#experience .job:last-child .resp{margin-bottom:0}.work .arr{display:none!important}.work{cursor:default!important}.work:hover .thumb img,.work:hover .pics img{transform:none!important}.wcap{display:block!important;padding:12px 2px 4px!important}.wcap span{margin-top:4px}.works{grid-auto-rows:auto!important;row-gap:28px!important;column-gap:14px!important;align-items:start}.work .pics{aspect-ratio:4/3;align-items:center;justify-content:center;background:#121212;padding:10px;gap:6px}.work .pics>span{height:100%;display:flex;align-items:center;justify-content:center}.work .pics img{width:100%;height:100%;object-fit:contain;transform:none!important}.work .pics{padding:5% 16%!important}.work[data-id="pp1"] .pics,.work[data-id="pp2"] .pics{padding:0!important}.work[data-id="pp1"] .pics img,.work[data-id="pp2"] .pics img{object-fit:cover!important}.work[data-id="pp3"] .pics,.work[data-id="pp4"] .pics,.work[data-id="caric"] .pics,.work[data-id="std"] .pics{padding:8% 27%!important}.works{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:12px!important;row-gap:22px!important}.work .pics,.work[data-id] .pics{aspect-ratio:1/1!important;padding:0!important;gap:2px!important;background:#121212}.work .pics>span{height:100%}.work .pics img,.work[data-id] .pics img{object-fit:cover!important;width:100%;height:100%}@media(max-width:700px){.works{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.work .pics>span:nth-child(n+2):not(.arr){display:none!important}.work .pics>span:first-child{flex:1 1 100%!important}.work .pics img{object-position:50% 0}.work[data-id="darnaaz"] .pics{background:#fff!important}.work[data-id="gender"] .pics img,.work[data-id="darnaaz"] .pics img{object-fit:contain!important;object-position:50% 50%!important}.works .work .pics img,.works .work[data-id] .pics img{object-fit:contain!important;object-position:50% 50%!important}.works .work .pics{background:#161616!important}.works .work[data-id="darnaaz"] .pics{background:#fff!important}.works{grid-auto-rows:4px!important;row-gap:0!important;align-items:start!important}.works>*{grid-row-end:unset}.works .work .pics,.works .work[data-id] .pics{aspect-ratio:auto!important;padding:0!important;background:none!important}.works .work .pics>span{height:auto!important}.works .work .pics img,.works .work[data-id] .pics img{width:100%!important;height:auto!important;object-fit:fill!important}.works{grid-template-columns:repeat(6,minmax(0,1fr))!important}.works>.work{grid-column:span 2!important}.works>.work.w3{grid-column:span 3!important}@media(max-width:700px){.works{grid-template-columns:repeat(2,minmax(0,1fr))!important}.works>.work,.works>.work.w3{grid-column:span 1!important}}.works .cat{grid-column:1/-1;column-count:var(--cc);column-gap:12px}.works .cat .work{break-inside:avoid;display:block;width:100%;margin:0 0 18px}@media(max-width:700px){.works .cat{column-count:min(2,var(--cc))}}.about .hey{color:#fff!important}.works .work .pics img,.works .work[data-id] .pics img{width:auto!important;max-width:100%!important;max-height:420px;margin:0 auto;display:block}.works .work .pics{display:block!important}.works .work .pics>span:first-child{display:block!important;width:100%}.works .work .pics>span.arr{display:none!important}.works .cat[style*="--cc:2"] .work .pics img{max-width:72%!important;max-height:360px}
+/* recruiter update */
+p.title .tsub{display:block;font-size:.62em;font-weight:500;color:var(--mute);letter-spacing:.02em;margin-top:8px;text-transform:none}
+p.title .tloc{margin-top:4px;text-transform:uppercase}
+.cvbtn{margin-top:30px}
+.cvbtn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6}
+.cvbtn:hover{background:var(--acc)}
+.grp{flex-wrap:wrap}
+.grp p{flex-basis:100%;font-style:italic;margin:4px 0 2px!important}
+html,body{overflow-x:clip}
+.brands .ctile:not(.wide):last-child:nth-child(even){grid-column:1/-1;aspect-ratio:21/9}
+.works .work .pics,.works .work .pics>span,.works .work .pics img{border-radius:8px}.works .work .pics>span{overflow:hidden}
+.works .work:is([data-id="pp3"],[data-id="pp4"]) .pics{padding:0!important;aspect-ratio:1!important}.works .work:is([data-id="pp3"],[data-id="pp4"]) .pics{display:block!important}.works .work:is([data-id="pp3"],[data-id="pp4"]) .pics>span:not(.arr){display:block!important;width:100%;height:100%!important}.works .work:is([data-id="pp3"],[data-id="pp4"]) .pics img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:50% 50%}.works .work[data-id="pp4"] .pics img{object-position:50% 60%}
+.yrs .ysm{font-size:.6em;display:inline-block;margin-top:4px}
+@media(min-width:900px){.hero .intro{padding-bottom:4px!important}}
+.hero .quote{text-align:justify!important;text-align-last:right;margin-left:auto}
+.hero .intro .spec{color:#fff!important}
+.hero .quote{max-width:360px!important;letter-spacing:0;line-height:1.35}@media(max-width:899px){.hero .quote{max-width:250px!important}}
+.cint{color:#d6d6d6;margin:0 0 18px}
+.clist{list-style:none;margin:0;padding:0;border-top:1px solid #262626}
+.clist li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #262626}
+.clist b{font-weight:600}
+.clist span{color:var(--mute);font-size:14px;text-align:right;white-space:nowrap}
+@media(max-width:560px){.clist li{flex-direction:column;gap:2px}.clist span{text-align:left;white-space:normal}}
+@media(min-width:900px){.hero .intro{grid-row:3}}
+.skills .skh{color:#fff!important}
+.cint{font-style:italic}
+</style>
+<style id="public-site">/* Public hosting copy: keep mobile nav links at full width, hide the private text-editing button */
+.nr .links a{flex:none}
+#editToggle{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="photo" id="photo" aria-hidden="true"><img src="lanterns-v2.jpg" alt="" width="1800" height="2400"></div>
+
+<nav aria-label="Main">
+  <div class="who"><a href="#top" data-e>Pavithra Biju</a><i></i><span data-e>Dubai, UAE</span></div>
+  <div class="nr">
+    <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#worked-for">Worked For</a><a href="#works">Works</a><a href="#contact">Contact</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hl">
+    <div class="yrs rise"><span data-e>From Pencil to Prompt</span><br><span class="ysm" data-e>2.5+ yrs in-house exp.</span></div>
+    <h1 class="name rise d1"><span data-e>Pavithra</span><span data-e>Biju</span></h1>
+    <p class="title rise d2"><span data-e>Graphic Designer</span><span class="tsub" data-e>Brand Identity | Packaging | Print | Digital Marketing</span><span class="tsub tloc" data-e>Dubai, UAE</span></p>
+  </div>
+  <div class="hr">
+    <div class="intro rise d2">
+      <h2 data-e>Creative thinking. Visual storytelling.</h2>
+      <p data-e>Design is evolving, and so am I. From mastering traditional creative tools to embracing AI, I combine human imagination with emerging technology to shape the future of visual communication.</p>
+      <p class="spec" data-e>Packaging Design | Branding &amp; Identity | Social Media Design | Digital Marketing | AI Creative</p>
+    </div>
+  </div>
+</header>
+
+<div class="content">
+  <main class="col">
+    <section id="about" class="about">
+      <h2 class="label" data-e>01. About</h2>
+      <p class="hey" data-e>Hey! 👋</p>
+      <p data-e>I’m Pavithra Biju, a Dubai-based Graphic Designer with 2.5+ years of in-house experience and a background in freelance creative work. I specialise in brand identity, packaging, corporate communication, print production and digital marketing creatives. I enjoy transforming ideas into purposeful visual designs that help brands communicate effectively. From concept development to final production, I bring creativity, attention to detail and a practical understanding of commercial design requirements.</p>
+      <p data-e>Alongside my in-house role, I run Black Ink, my freelance practice between Dubai and Kerala, with more than 50 branding and marketing projects and over 100 commissioned pencil artworks. Pencil portraits and illustration are still my first love, and the patience they teach shows up in every layout I make.</p>
+      <div class="facts">
+        <div><b data-e>2.5 yrs</b><span data-e>In-house graphic design, Dubai</span></div>
+        <div><b data-e>2023</b><span data-e>Creating since ’23</span></div>
+        <div><b data-e>50+</b><span data-e>Brands &amp; project ideas brought to life</span></div>
+        <div><b data-e>100+</b><span data-e>Portraits drawn by hand</span></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="label" data-e>02. Experience</h2>
+      <article class="job">
+        <p class="meta"><span data-e>Cables House Wires &amp; Trading LLC</span><span data-e>Dubai, UAE</span><span data-e>2024–2026</span></p>
+        <h3 data-e>Sr. Graphic Designer</h3>
+        <p data-e>In-house designer for a Dubai cable and electrical company and its own brands. I look after corporate branding and visual communication across packaging, print, exhibitions and digital, and take each job from concept through prepress to print-ready, vendor-compliant files, while managing multiple projects and deadlines at the same time.</p>
+        <ul class="resp">
+          <li data-e>Corporate branding and brand consistency across the company and its own brands</li>
+          <li data-e>Packaging and labels for 10+ electrical and industrial cable products</li>
+          <li data-e>Industrial cable marketing: product posters, campaigns and trade media ads</li>
+          <li data-e>Exhibition design for Intersec 2025, Dubai World Trade Centre: 3D booth concept, 300 × 300 cm backdrop, booth graphics, standees, banners and collateral</li>
+          <li data-e>Brochures, product catalogues, leaflets and technical datasheets for B2B clients</li>
+          <li data-e>Social media content, paid Meta and LinkedIn campaigns, web banners and digital ads</li>
+          <li data-e>Prepress, mockups and print-ready artwork for printers and vendors</li>
+          <li data-e>Vendor coordination, and pitch decks with the sales and marketing teams</li>
+          <li data-e>Vehicle wrap and fleet branding</li>
+          <li data-e>Managing multiple projects and deadlines at once</li>
+        </ul>
+      </article>
+      <article class="job">
+        <p class="meta"><span data-e>Black Ink</span><span data-e>Dubai &amp; Kerala</span><span data-e>2023–Present</span></p>
+        <h3 data-e>Freelance Graphic Designer &amp; Pencil Artist</h3>
+        <p data-e>My independent practice for branding, marketing design and hand-drawn art, for clients in Dubai and India across retail, food, fashion and service industries. I take each project from client brief and creative direction through to final delivery.</p>
+        <ul class="resp">
+          <li data-e>Freelance branding and marketing design</li>
+          <li data-e>Logo design and visual identity</li>
+          <li data-e>Social media creatives and promotional materials</li>
+          <li data-e>Pencil portraits, caricatures and commissions</li>
+          <li data-e>Illustration and traditional art</li>
+          <li data-e>Book and publication design with Bookoram Publications, Kerala</li>
+        </ul>
+      </article>
+      <a class="btn cvbtn" data-cv href="cv/Pavithra-Biju-CV.pdf" download="Pavithra-Biju-CV.pdf" target="_blank" rel="noopener">Download CV <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v8M2.5 5.5 6 9l3.5-3.5M1.5 11h9"/></svg></a>
+    </section>
+
+    <section id="skills" class="skills">
+      <h2 class="label" data-e>03. Skills &amp; Tools</h2>
+      <div class="sk">
+        <h3 class="skh" data-e>Software</h3>
+        <ul class="pills"><li data-e>Adobe Illustrator</li><li data-e>Adobe Photoshop</li><li data-e>Adobe InDesign</li><li data-e>CorelDRAW</li><li data-e>Canva</li></ul>
+      </div>
+      <div class="sk">
+        <h3 class="skh" data-e>Design expertise</h3>
+        <ul class="pills"><li data-e>Brand Identity Design</li><li data-e>Logo Design</li><li data-e>Packaging Design</li><li data-e>Typography</li><li data-e>Print Production</li><li data-e>Editorial Layout</li><li data-e>Corporate Design</li><li data-e>Advertising Design</li><li data-e>Social Media Design</li><li data-e>Marketing Creatives</li></ul>
+      </div>
+      <div class="sk">
+        <h3 class="skh" data-e>Digital &amp; marketing</h3>
+        <ul class="pills"><li data-e>Digital Marketing Creatives</li><li data-e>Social Media Campaign Design</li><li data-e>Visual Communication</li><li data-e>Promotional Design</li><li data-e>Meta Ads (Facebook &amp; Instagram)</li><li data-e>Google Ads</li></ul>
+      </div>
+      <div class="sk ai">
+        <h3 class="skh" data-e>AI-assisted tools</h3>
+        <ul class="pills"><li data-e>ChatGPT</li><li data-e>Adobe Firefly</li><li data-e>Midjourney</li><li data-e>Gemini</li><li data-e>Claude</li><li data-e>Canva Magic Studio</li><li data-e>Ideogram</li><li data-e>Recraft</li><li data-e>Kittl</li><li data-e>Generative AI</li><li data-e>AI Video Generation</li><li data-e>AI Logo Animation</li><li data-e>AI Prompting</li><li data-e>More+</li></ul>
+      </div>
+    </section>
+    <section id="certifications" class="certs">
+      <h2 class="label" data-e>04. Certifications</h2>
+      <p class="cint" style="font-style:italic" data-e>Completed to upskill as a designer in AI-powered design and marketing workflows.</p>
+        <ul class="clist"><li><b data-e>Claude 101</b><span data-e>Anthropic</span></li><li><b data-e>AI Fluency: Framework &amp; Foundations</b><span data-e>Anthropic</span></li><li><b data-e>One Million Prompters</b><span data-e>Dubai AI Initiative</span></li><li><b data-e>AI Essentials 2026</b><span data-e>Canva</span></li><li><b data-e>Introduction to Generative AI</b><span data-e>Google</span></li><li><b data-e>Introduction to AI</b><span data-e>University of Helsinki</span></li></ul>
+    </section>
+  </main>
+  <aside class="side"></aside>
+</div>
+
+<div class="full">
+  <section id="worked-for">
+    <div class="shead">
+      <h2 class="label" data-e>05. Worked For</h2>
+      <p data-e>Brands and businesses I have designed for, each with its own case study. Open a card to see the complete project.</p>
+    </div>
+    <div class="brands" id="brands"></div>
+  </section>
+
+  <section id="works">
+    <div class="shead">
+      <h2 class="label" data-e>06. Featured Works</h2>
+      <p data-e>Individual projects by discipline, from packaging and corporate print to pencil portraiture. Use the filters to browse one category at a time.</p>
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter projects by category"></div>
+    <div class="works" id="worksGrid"></div>
+  </section>
+
+  <section id="education">
+    <h2 class="label" data-e>07. Education</h2>
+    <ul class="clist"><li><b data-e>Certificate in Digital Marketing</b><span data-e>G-tec Computer Center, Kottayam, Kerala, India · 2023 – 2024</span></li><li><b data-e>Diploma in Graphic Designing</b><span data-e>Keltron Knowledge Center, Kottayam, Kerala, India · 2022 – 2023</span></li><li><b data-e>Bachelor of Commerce in Computer Application</b><span data-e>Mahatma Gandhi University, Kottayam, Kerala, India · 2018 – 2021</span></li><li><b data-e>Higher Secondary — Commerce &amp; Mathematics</b><span data-e>Crossroads Higher Secondary School, Kottayam, Kerala, India · 2017 – 2018</span></li></ul>
+  </section>
+
+  <section id="contact">
+    <h2 class="label" data-e>08. Let's Connect</h2>
+    <div class="cgrid">
+      <div>
+        <p class="chl" data-e>Have an idea? Let's create something meaningful.</p>
+        <p class="csub" data-e>I'm always interested in connecting with creative people, exploring new opportunities and collaborating on exciting projects. Whether it's branding, packaging, digital campaigns or AI-powered creative production, let's make something memorable.</p>
+        <dl class="dl">
+          <div><dt>Name</dt><dd data-e>Pavithra Biju</dd></div>
+          <div><dt>Location</dt><dd data-e>Dubai, UAE</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:pavithrablackink@gmail.com">pavithrablackink@gmail.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+971552895321">+971 55 289 5321</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/pavithra-biju-blackink-/" target="_blank" rel="noopener">linkedin.com/in/pavithra-biju-blackink-</a></dd></div>
+          <div><dt>CV</dt><dd><a data-cv href="cv/Pavithra-Biju-CV.pdf" download="Pavithra-Biju-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></dd></div>
+        </dl>
+      </div>
+      <form id="cform" novalidate>
+        <div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="fld w2"><label for="f-subject">Subject</label><input id="f-subject" name="subject"></div>
+        <div class="fld w2"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <button class="btn" type="submit">Send via Email <svg viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6"/></svg></button>
+        <p class="fstat" id="fstat" role="status">This opens your email app with your message ready to send to me.</p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<footer class="foot">
+  <p class="fname" data-e>Pavithra Biju</p>
+  <div class="fgrid">
+    <div>
+      <p data-e>Graphic Designer</p>
+      <p data-e>Brand Identity · Packaging · Print · Digital Marketing · AI Creative</p>
+      <p data-e>Dubai, UAE</p>
+    </div>
+    <div class="flinks">
+      <a href="https://www.linkedin.com/in/pavithra-biju-blackink-/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:pavithrablackink@gmail.com">Email</a>
+      <a href="tel:+971552895321">Phone</a>
+    </div>
+  </div>
+  <div class="fbot"><span data-e>© 2026 Pavithra Biju. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <article class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle"></article>
+</div>
+
+<button class="edit" id="editToggle" type="button" aria-pressed="false">Edit text</button>
+
+<script>
+{
+  const root = document.documentElement;
+  const hero = document.getElementById('top');
+  const photo = document.getElementById('photo');
+  const move = () => {
+    const h = hero.offsetHeight || innerHeight;
+    const p = Math.min(1, Math.max(0, scrollY / (h * 0.9)));
+    root.style.setProperty('--p', p.toFixed(4));
+  };
+  addEventListener('scroll', move, { passive: true });
+  addEventListener('resize', move);
+  move();
+
+  const btn = document.getElementById('editToggle');
+  btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'Done editing' : 'Edit text';
+    document.body.classList.toggle('editing', on);
+    document.querySelectorAll('[data-e]').forEach(el => { el.contentEditable = on ? 'true' : 'false'; });
+  });
+}
+</script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ext='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg>';
+
+/* 04. Worked For: one card per case study. Text is taken from each case study. */
+const BR=[
+{n:"Cables House Wires & Trading LLC",sub:"Exhibition Booth · Social Media · Print Media",logo:"b/ch-logo.png",cover:"b/ch-cover.jpg",pos:"50% 45%",feat:1,tags:["Exhibition","Social media","Product posters","Vehicle branding","Signage","Stationery"],d:"An ISO-certified cable company in Dubai: cable distributor, independent stockist, manufacturer and supplier of cables and accessories. My in-house work covers the Intersec exhibition stand, 80+ social media and festive creatives, 100+ product posters, vehicle branding, showroom signage, stationery, logo motion and web banners.",url:"c/ch/index.html"},
+{n:"Belcab UK Ltd",fit:1,logo:"b/bel-logo.webp",cover:"b/bel-cover.jpg",tags:["Brand identity","Packaging","Print","Digital","Advertising"],d:"A UK cable manufacturer making British-engineered, high-performance cables for smart buildings, data networks and industry. 25+ designs built on one visual system, from the reception wall and stationery to cable cartons, brochures, the 2026 catalogue, website, social posts and advertising.",url:"c/bel/index.html"},
+{n:"Belcable UAE",pos:"50% 0%",logo:"b/bcl-logo.png",cover:"b/bcl-cover.webp",tags:["Logo design","Packaging","Product poster"],d:"Logo and package design for Belcable, ‘Connecting a smarter tomorrow’: the stencil-cut wordmark with its colour palette and typography, a Cat6 U/UTP Datalan cable carton box and a product poster.",url:"c/bcl/index.html"},
+{n:"Cablexx UAE",fit:1,logo:"b/cx-logo.svg",cover:"b/cx-cover.jpg",tags:["Logo design","Brand colour"],d:"A cable brand in the UAE's structured cable industry. Logo development from a pencil sketch on the grid to the final vector with its construction circles, plus the brand colour system sampled from the logo.",url:"c/cx/index.html"},
+{n:"City Nuts UAE",logo:"b/cn-logo.svg",cover:"b/cn-cover.webp",tags:["Brand identity","Packaging","Print"],d:"Brand identity and creative works: the logo and its colour variations, palette and typography, paper bag packaging, gift vouchers and a Ramadan sale poster.",url:"c/cn/index.html"},
+{n:"Techora",logo:"b/tc-logo.png",cover:"b/tc-cover.png",tags:["Brand identity","Logo construction","Applications"],d:"Brand identity and visual development for TECHORA, “Future, simplified”: logo construction, colour system, typography and applications across stationery, business cards, a social profile, apparel and signage.",url:"c/tc/index.html"},
+{n:"Skilltech",logo:"b/st-logo.webp",cover:"b/st-cover.webp",tags:["Apparel","Print artwork"],d:"T-shirt design for Skilltech: front and back artwork with print specifications, presented as a back-and-front polo mockup.",url:"c/st/index.html"},
+{n:"GutBowl",logo:null,cover:"w/gb3.jpg",tags:["Self-initiated","AI-assisted","Brand kit"],d:"A self-initiated brand for a healthy meal tiffin delivery service, with monthly meal plans and low-carb options. Logo and brand kit created with AI image generation, then curated and art-directed.",work:"gutbowl"}
+];
+document.getElementById('brands').innerHTML=BR.map((b,i)=>{const h=b.url?`href="${b.url}"`:`href="#works" data-open="${b.work}"`;return `<a class="ctile${b.feat?' wide':''}${b.fit?' fit':''}" ${h} aria-label="Open ${esc(b.n)} ${b.url?'case study':'project'}">
+ <img src="${b.cover}" alt="${esc(b.n)}" loading="lazy" style="object-position:${b.pos||'50% 50%'}">
+ <span class="cnum">${String(i+1).padStart(2,'0')}</span>
+ <span class="cinfo"><b>${esc(b.n)}</b><small>${b.sub?esc(b.sub):b.tags.slice(0,3).map(esc).join(' · ')}</small><em>${b.url?'View case study':'View project'} ${ext}</em></span>
+</a>`}).join('');
+
+/* 05. Selected Works. Curated text comes from the Selected Works Curation board; tools marked q are still to confirm. */
+const CAT=[
+["pack","Packaging Design"],["print","Corporate Print & Publications"],["social","Social Media Design"],["brand","Branding & Identity"],["mock","Mockups & Product Visualisation"],["digital","Digital Marketing & Advertising"],["ai","AI Creative Production"],["pencil","Pencil Art & Portraiture"],["illus","Paintings & Illustrations"]];
+const AR={cb2:1.5,cb1:1.077,lf2:1.655,lf3:1.655,lf1:1.752,cs1:1.664,cs2:.78,bc1:1,bc2:1.335,th2:1.5,th3:1.41,th1:1.699,gs1:1.472,gs2:.657,dl1:1.136,dl2:1.136,bl1:.707,bl2:.8,pp1:2,pp2:2};
+const W=[
+{id:"cocoa",c:"pack",t:"Cocoa Bliss Premium Chocolate Wrapper",tt:"Cocoa Bliss · Flow-wrap chocolate bar wrapper",img:["cb2","cb1"],row:1,d:"Flow-wrap packaging for Cocoa Bliss Premium Chocolate, a 20 g crunch bar from Golden Cocoa Foods Ltd. Glossy molten chocolate, almonds and a pink-centred bar sweep across a deep maroon wrapper, with a cream drip band and a back panel for ingredients, storage, nutrition, MRP 20 Taka and barcode.",r:"Packaging concept, wrapper layout, image compositing, typography, flat artwork with dimensions, product mockup.",tl:[["Adobe Illustrator",1],["Adobe Photoshop",1]],dv:"Flat wrapper artwork (W 28.93 in × H 26.38 in), front-of-pack mockup.",ind:"Food & confectionery"},
+{id:"leafly",c:"pack",t:"Leafly Fresh Salad Stand-up Pouch",tt:"Leafly · Stand-up pouch",img:["lf2","lf3","lf1"],d:"Stand-up pouch for Leafly Fresh Vegetable Mixed Salad by Vintaze Farm. Fresh greens, carrots and tomato frame a dark slate bowl shot on a leaf-green ground. The back carries product details, usage, storage, nutrition facts and barcode, and the mockups show the pouch front, back and in motion.",r:"Pouch layout front and back, food image compositing, information hierarchy, print artwork with guides, mockup presentation.",tl:[["Adobe Illustrator"],["Adobe Photoshop"]],dv:"Front and back pouch artwork with trim and bleed guides, front/back mockup, angled hero mockup.",ind:"Food"},
+{id:"neytra",c:"pack",t:"Neytra Caesar Salad Folding Carton",tt:"Neytra · Folding carton box",img:["cs1","cs2"],row:1,d:"Folding carton for Neytra Caesar Salad, 500 g, carrying the line ‘Purely green, purely good’. A burnt-orange patterned base, a large hero bowl, ingredient badges for carrot, pepper, cheese and lettuce, plus ISO and vegan seals. The dieline covers every panel, including nutrition facts, barcode and glue flaps.",r:"Carton design across all panels, dieline artwork, badge and icon design, typography, 3D box mockup.",tl:[["Adobe Illustrator",1],["Adobe Photoshop",1]],dv:"Full carton dieline with all panels, 3D box mockup.",ind:"Food"},
+{id:"butter",c:"pack",t:"Butter & Co. Butter Cookies Carton",tt:"Butter & Co. · Tuck-end cookie carton",img:["bc1","bc2"],row:1,d:"Carton for Butter & Co. butter cookies, ‘Handcrafted, baked with French butter, crisp & golden’. Warm amber wheat imagery, classic serif lettering and close-up cookies give a bakery-premium feel. The full dieline shows front, back, sides and tuck flaps, with ingredients, nutrition and barcode panels in place.",r:"Packaging concept, carton layout, typography, dieline artwork, 3D mockup.",tl:[["Adobe Illustrator",1],["Adobe Photoshop",1]],dv:"Carton dieline with all panels and tuck flaps, 3D box mockup.",ind:"Food & bakery"},
+{id:"darnaaz",c:"pack",t:"DarNaaz Paper Shopping Bag",tt:"DarNaaz · Paper carrier bag",img:["dar"],d:"Paper carrier bag for DarNaaz. A rich purple bag with a repeat pattern of the cloche icon, a white logo and ribbon handles. The dieline specifies a 300 × 400 mm body with 120 mm gussets, die-cut, crease and bleed lines, a CMYK build and 350 gsm textured matte stock.",r:"Bag surface design, pattern repeat, dieline with print specification, mockup.",tl:[["Adobe Illustrator",1],["Adobe Photoshop",1]],dv:"Bag dieline with dimensions and print specs, bag mockup."},
+
+{id:"thal",c:"print",t:"Thalezhuthukal: Anthology Cover Design",tt:"Thalezhuthukal · Book cover, poetry anthology",img:["th2","th3","th1"],d:"Full wraparound cover for Thalezhuthukal, a Malayalam anthology of poems by more than seventy new poets, from Bookoram Publishers. Bands of muted colour and a lone figure bursting into fine radiating lines suggest many voices on one page. Front, spine and back carry the blurb, publisher block and QR code.",r:"Cover concept and illustration, Malayalam typography, spine and back-cover layout, print-ready wrap, mockups. Credited on the back cover as cover designer.",tl:[["Adobe Photoshop",1],["Adobe Illustrator",1]],dv:"Wraparound cover (front, spine, back), 3D book mockup, lifestyle desk mockup.",ind:"Publishing",cl:"Bookoram Publications"},
+{id:"gender",c:"print",t:"Lingapadanathile Navasameepanangal: Research Volume Cover",tt:"Lingapadanathile Navasameepanangal · Book cover",img:["gs1","gs2"],row:1,d:"Wraparound cover for Lingapadanathile Navasameepanangal (New Approaches in Gender Studies), a collection of seminar papers from Vimala College Publications, Thrissur. A mint river carves a face in profile through a dark, misty forest, with a faint fingerprint texture on the back panel. Includes spine, blurb and a 3D mockup.",r:"Cover concept, image manipulation, Malayalam typography, back-cover and spine layout, mockup. Credited on the back cover as cover designer.",tl:[["Adobe Photoshop"]],dv:"High-resolution wraparound cover (8310 × 5644 px), book and spine mockup.",ind:"Publishing",cl:"Vimala College Publications"},
+{id:"maz",c:"print",t:"Mazhayelkkathe Marubhoomiyil: Poetry Cover",tt:"Mazhayelkkathe Marubhoomiyil · Book cover, poetry collection",img:["maz"],d:"Wraparound cover for Mazhayelkkathe Marubhoomiyil, a Malayalam poetry collection by Rosna Roy and Rahana Roy from Bookoram Publishers. A flat-colour desert of dunes, cacti and a sun cradled by a seated figure meets a starry night sky, carrying the title's idea of a desert untouched by rain.",r:"Cover illustration, Malayalam typography, author photos and blurb layout on the back, spine. Credited on the back cover as cover designer.",tl:[["Adobe Illustrator",1],["Adobe Photoshop",1]],dv:"Wraparound cover (front, spine, back).",ind:"Publishing",cl:"Bookoram Publications"},
+{id:"dlink",c:"print",t:"D-Link × Cables House Door Graphics",tt:"D-Link × Cables House · Door signage",img:["dl1","dl2"],row:1,wide:1,d:"Two-panel door vinyl for Cables House, carrying the D-Link 40 years branding, at 100 × 88 cm. Panel one introduces complete passive networking solutions over a photographed product line-up. Panel two breaks the range into copper, racks and enclosures, fibre-optic and mounting accessories, each with an icon and product shot.",r:"Layout, product image compositing, icon set, typography, print-ready large-format artwork.",tl:[["Adobe Illustrator"]],dv:"Print-ready 2-page PDF, 100 × 88 cm per panel.",ind:"Cables & networking",part:"Cables House"},
+{id:"intersec",c:"print",t:"Intersec Exhibition Stand & Backdrop",tt:"Cables House · Exhibition design",img:["ch-booth3d","ch-backdrop"],d:"Exhibition design and visual communication for the Cables House stand at Intersec, Dubai World Trade Centre: the proposed 3D booth concept and the 300 × 300 cm backdrop print artwork, alongside booth graphics, standees, banners and branded collateral.",r:"Booth concept, wall graphics, backdrop artwork, print production.",tl:[],dv:"3D booth concept, 300 × 300 cm backdrop print.",ind:"Cables & networking",part:"Cables House"},
+{id:"gop",c:"print",t:"Skill Tech Grand Opening Poster",tt:"Skill Tech · Inauguration poster",img:["gop"],d:"Launch poster for the Skill Tech AI Based UNV Experience Center at Showroom No. 25, Al Dallal Building, Naif, Deira, . A royal-blue burst, gold script and confetti, and a podium of LED and LCD displays put the date and product range up front.",r:"Concept, layout, typography, product and podium compositing, final artwork.",tl:[["Canva"]],dv:"Portrait poster artwork (2976 × 4209 px).",ind:"Display technology"},
+{id:"cnposter",c:"print",t:"City Nuts Ramadan Sale Poster",tt:"City Nuts · Ramadan sale poster",img:["cn-ramadan"],ext:"webp",d:"Ramadan Sale poster for City Nuts, designed within the brand's identity system.",r:"Poster design.",tl:[],dv:"Poster artwork.",part:"City Nuts"},
+{id:"spice",c:"print",t:"The Spice Store Inauguration Invitation",tt:"The Spice Store · Inauguration invitation",img:["spice"],d:"Opening invitation for The Spice Store near the weighbridge, Manarcadu, Kottayam, inaugurated by George T Mani. Whole spices, chillies and coffee beans frame a warm brown typographic block, so the date, time, venue and phone number read at a glance.",r:"Layout, typography, image compositing.",tl:[["Adobe Photoshop",1]],dv:"Single-page invitation artwork.",ind:"Retail"},
+{id:"home",c:"print",t:"Home Studio Interiors Service Flyer",tt:"Home Studio Interiors · Flyer",img:["home"],d:"Promotional flyer for Home Studio Interiors, 8th Mile, Pampady, Kottayam. A dusk architectural hero and three interior photos sit above a clean, right-aligned list of services, from building plans and estimation to 3D visualisation and software training, with phone, email and social icons for enquiries.",r:"Layout, photo selection and grid, logo setting, typography.",tl:[["Adobe Photoshop",1],["Adobe Illustrator",1]],dv:"Portrait flyer (1414 × 1999 px).",ind:"Interiors"},
+
+{id:"chsocial",c:"social",t:"Cables House Festive & Product Posts",tt:"Cables House · Instagram and Facebook",img:["ch-9yrs","ch-onam","ch-ramadan","ch-knx","ch-cat7"],d:"Instagram and Facebook creatives for Cables House: brand moments such as ‘Powering 9 Years’, festivals including Onam and Ramadan, and product posts for cables like LSZH KNX and Cat7. A selection from 80+ social and festive creatives and 100+ product posters.",r:"Social media design, product poster layout, festive campaigns.",tl:[],dv:"Square and 3:4 social posts.",ind:"Cables & networking",part:"Cables House"},
+{id:"led",c:"social",t:"Skill Tech LED Display Social Post",tt:"Skill Tech × UNV · Instagram post",img:["led"],d:"Square Instagram post for Skill Tech and UNV listing five display solutions, from indoor and outdoor LED video walls to rental screens, LCD splicing and LED kiosks. A magenta field, tilted LED panels bursting with colour and a checklist layout carry the range to the nine markets named on the post.",r:"Layout, product visual compositing, typography.",tl:[["Canva"]],dv:"1080 × 1080 px Instagram post.",ind:"Display technology"},
+{id:"launch",c:"social",t:"Thalezhuthukal Book Launch Posters",tt:"Bookoram Publications · Launch posters",img:["bl1","bl2"],row:1,d:"Two Malayalam announcement posters for the online launch of Thalezhuthukal by Bookoram Publishers via Google Meet. One leads with the guest, Dr. Aju K Narayanan, on an orange wave; the other sets out the programme on lavender curves. Both are anchored by the book's own cover art.",r:"Event poster layout, Malayalam typesetting, adapting the cover artwork into a campaign.",tl:[["Adobe Photoshop",1]],dv:"Two announcement posters (A-ratio and 4:5).",ind:"Publishing",cl:"Bookoram Publications"},
+
+{id:"nutra",c:"brand",t:"Nutra Brand Identity Kit",tt:"Nutra · Brand kit",img:["nut"],d:"Identity kit for Nutra, ‘Fuel your soul’. A chunky green wordmark sprouts a leaf from the A, with a spoon-and-fork mark worked into the line. The sheet covers primary, reversed and stacked lockups, icon variations, Bigbesty and Lato typography, and a four-green palette from #007932 to #82c09a.",r:"Logo design, lockup system, icon variations, type pairing, colour palette, brand sheet layout.",tl:[["Adobe Illustrator",1]],dv:"Logo suite, icon set, typography and colour specification sheet."},
+{id:"inova",c:"brand",t:"Inova Brandscape Brand Kit",tt:"Inova Brandscape · Brand kit",img:["inova"],d:"Brand kit for Inova Brandscape, ‘Ideas shape brands grow’: the wordmark and smile icon, a custom typeface, a blue palette from #0066FF to #0A1F4D, and applications on business cards, an app icon, building signage, a tote bag, a bottle and a T-shirt.",r:"Brand identity, applications.",tl:[],dv:"Brand board."},
+{id:"harvest",c:"brand",t:"Harvest Coffee Shop Wordmark",tt:"Harvest · Logo design",img:["harv"],d:"Wordmark for Harvest Coffee Shop. Bouncy, hand-drawn lowercase letters with a curled v and small sunburst marks give the name warmth and movement, set off by tracked ‘Coffee Shop’ capitals, reversed out in white on a saturated cobalt blue.",r:"Logo design, custom lettering, colour.",tl:[["Adobe Illustrator",1]],dv:"Primary wordmark, reversed on brand blue.",ind:"Food & beverage"},
+
+{id:"merch",c:"mock",t:"Cables House Branded Merchandise",tt:"Cables House · Merchandise mockups",img:["ch-mug","ch-bag"],d:"Branded merchandise for Cables House, presented as mockups: a mug and a carry bag, from a stationery range that also covers polythene covers, T-shirts and gift boxes.",r:"Merchandise graphics, mockup presentation.",tl:[],dv:"Mug and carry bag mockups.",part:"Cables House"},
+{id:"voucher",c:"mock",t:"City Nuts Gift Voucher",tt:"City Nuts · Voucher mockup",img:["cn-voucher"],ext:"webp",d:"Gift voucher for City Nuts, presented as an in-hand mockup.",r:"Voucher design, mockup presentation.",tl:[],dv:"Gift voucher, in-hand mockup.",part:"City Nuts"},
+
+{id:"gads",c:"digital",t:"Cables House Google Ads Thumbnail",tt:"Cables House · Google Ads",img:["cab"],d:"Google Ads thumbnail for Cables House promoting its online store and bulk-order discounts. A bold slanted ‘Trusted Cabling Solutions Store’ headline, yellow speed accents and a smiling model holding a phone that shows the store's product pages lead the eye from the offer to the shopping experience.",r:"Concept, headline typography, image compositing, phone screen mockup.",tl:[["Adobe Photoshop",1]],dv:"Google Ads thumbnail (960 × 1200 px).",ind:"Cables & networking",part:"Cables House"},
+{id:"banner",c:"digital",t:"Cables House Web Banner",tt:"Cables House · Website banner",img:["ch-banner"],wide:1,d:"Website banner for Cables House, ‘Strategic Partner to 50+ Global Brands’, from a set of banners for Facebook, LinkedIn and email marketing.",r:"Banner design.",tl:[],dv:"1920 × 550 px web banner.",ind:"Cables & networking",part:"Cables House"},
+
+{id:"gutbowl",c:"ai",t:"GutBowl: AI-Assisted Brand Concept",tt:"GutBowl · AI-created logo and brand kit",img:["gb1","gb3","gb4","gb2"],wide:1,d:"An AI-created logo and brand kit for GutBowl, a self-initiated brand for a healthy meal tiffin delivery service. GutBowl brings nutritious food to your doorstep every day, customised to your requirements and preferences, with monthly meal plans and low-carb options. A leaf-in-bowl O anchors a green, cream and orange identity across a brand board, logo scene, meal box and applications.",r:"Brand direction, prompt-led image generation, curation and art direction of outputs, brand board.",tl:[["AI image generator, tool not stated",1]],dv:"Brand board, logo process scene, packaging hero image, 3 × 3 application grid.",ind:"Food delivery"},
+
+{id:"pp1",c:"pencil",t:"Graphite Study: Veiled Shoulder",tt:"Graphite pencil drawing",img:["pp1"],d:"Graphite study of a woman's face hidden behind falling hair, the line of the neck and bare shoulder carrying the drawing. Soft tonal blending against crisp strands of hair shows control of texture. Drawn in a spiral sketchbook and photographed as a flat-lay with the pencil beside it.",r:"Drawing, tonal rendering, photography of the finished piece.",tl:[["Graphite pencils"],["Sketchbook"]],dv:"Original pencil drawing, flat-lay photograph."},
+{id:"pp2",c:"pencil",t:"Graphite Portrait: Couple",tt:"Graphite pencil drawing",img:["pp2"],d:"A detailed graphite portrait of a smiling couple, both in glasses. Careful rendering of skin tone, the printed shirt, the wristwatch and the hand on the shoulder gives the piece warmth. Signed and photographed on the desk with a pencil and gift-wrap for context.",r:"Portrait drawing, tonal rendering, photography.",tl:[["Graphite pencils"]],dv:"Original signed pencil portrait, flat-lay photograph."},
+{id:"pp3",c:"pencil",t:"Charcoal Portrait: Laughter",tt:"Charcoal pencil drawing",img:["pp3"],d:"A small-format charcoal portrait of a laughing woman with one hand raised to her face, drawn on an A6 card. Deep shadows and bright highlights catch the creases of a full smile. Photographed with the Brustro sketchbook, pencils and eraser that made it.",r:"Portrait drawing, tonal rendering, photography.",tl:[["Charcoal pencils"],["A6 sketchbook"]],dv:"Original A6 pencil portrait, flat-lay photograph."},
+{id:"pp4",c:"pencil",t:"Graphite Portrait: Little Girl",tt:"Graphite pencil drawing",img:["pp4"],d:"Graphite portrait of a little girl with a large hair bow and a patterned dress. The soft gradients of the face contrast with the busy fabric print, and the eyes carry the drawing. Signed, and photographed with the Creative Hands pencil tin and sketchbook.",r:"Portrait drawing, tonal rendering, photography.",tl:[["Graphite pencils"]],dv:"Original signed pencil portrait, flat-lay photograph."},
+
+{id:"caric",c:"illus",t:"Fazeera & Shahabas Wedding Caricature",tt:"Digital caricature",img:["car1"],d:"Full-length digital caricature of the couple Fazeera and Shahabas, with oversized heads, true-to-life faces and their own outfits, set in a soft painted garden with a butterfly. A ‘Happy Wedding’ script banner names the couple. Sized as a 9:16 vertical piece for sharing as a story.",r:"Caricature illustration, digital painting, lettering.",tl:[["Adobe Photoshop or Procreate",1]],dv:"9:16 digital illustration (1080 × 1920 px)."},
+{id:"std",c:"illus",t:"Prasobh & Chinnu Save the Date",tt:"Digital illustration",img:["std"],d:"Illustrated save-the-date for Prasobh and Chinnu's wedding at St. John the Baptist's Forane Church, Nedumkunnam. A vector-style portrait of the couple sits inside a wreath of pink watercolour florals, with a script ‘Save the Date’ roundel and a brown script name line.",r:"Couple illustration, layout, lettering.",tl:[["Adobe Illustrator or Procreate",1]],dv:"Digital save-the-date card."}
+];
+const CN=Object.fromEntries(CAT);
+const CD={pack:"Product packaging taken from concept to dieline: wrappers, pouches, cartons and carrier bags with print-ready specifications.",print:"Book covers, posters, invitations, flyers and corporate signage, designed for print.",social:"Social media creatives for brand moments, festivals, product launches and events.",brand:"Logos, wordmarks and brand identity kits.",mock:"Branded merchandise and print pieces presented as product mockups.",digital:"Google Ads and website banner creatives.",pencil:"Hand-drawn graphite and charcoal portraits, a separate part of my practice as Black Ink."};
+const BURL=Object.fromEntries(BR.filter(b=>b.url).flatMap(b=>[[b.n,b.url],[b.n.replace(/ (Wires & Trading LLC|UK Ltd|UAE)$/,''),b.url]]));
+const src=(p,k)=>`w/${k}.${p.ext||'jpg'}`;
+/*GutBowl already in Worked For (Pavi)*/{const i=W.findIndex(p=>p.id==="gutbowl");if(i>-1)W.splice(i,1);{const x=W.findIndex(p=>p.id==="intersec");if(x>-1)W.splice(x,1);}for(let j=W.length-1;j>=0;j--)if(W[j].c==="illus")W.splice(j,1);for(let j=CAT.length-1;j>=0;j--)if(!W.some(p=>p.c===CAT[j][0]))CAT.splice(j,1);}
+const chips=document.getElementById('chips'),grid=document.getElementById('worksGrid');
+let cur='all';
+const cnt=k=>W.filter(p=>p.c===k).length;
+chips.innerHTML=[['all','All projects',W.length],...CAT.map(([k,n])=>[k,n,cnt(k)])].map(([k,n,c])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='all'}">${esc(n)}<sup>${c}+</sup></button>`).join('');
+const arrow=`<span class="arr">${ext}</span>`;
+const pic=p=>{
+ if(p.row&&p.img.every(k=>AR[k]))return `<span class="pics">${p.img.slice(0,2).map(k=>`<span style="flex:${AR[k]} 1 0"><img src="${src(p,k)}" alt="" loading="lazy"></span>`).join('')}${arrow}</span>`;
+ return `<span class="pics"><span style="flex:1"><img src="${src(p,p.img[0])}" alt="" loading="lazy"></span>${arrow}</span>`;
+};
+const card=p=>`<button class="work${p.wide?' wide':''}" type="button" data-id="${p.id}" aria-label="${esc(p.t)}">${pic(p)}<span class="wcap"><b>${esc(p.tt.split(' · ')[1]||p.tt.split(' · ')[0])}</b><span>${esc(p.tt.split(' · ')[1]?p.tt.split(' · ')[0]:CN[p.c])}${p.yr?' · '+p.yr:''}</span></span></button>`;
+const draw=()=>{
+ const cats=cur==='all'?CAT:CAT.filter(c=>c[0]===cur);
+ grid.innerHTML=cats.map(([k,n])=>{const L=W.filter(p=>p.c===k);
+  const head=`<div class="grp"><h3>${esc(n)}</h3><span>${L.length} ${L.length===1?'project':'projects'}</span>${CD[k]?`<p>${esc(CD[k])}</p>`:''}</div>`;
+  const nn=L.length;return head+`<div class="cat" style="--cc:${Math.min(3,nn)}">`+L.map(card).join('')+'</div>';}).join('');
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
+draw();
+
+/* project detail sheet */
+const sheet=document.getElementById('sheet'),panel=document.getElementById('panel');let last=null,list=W;
+const open=id=>{
+ list=cur==='all'?W:W.filter(p=>p.c===cur);if(!list.some(p=>p.id===id))list=W;
+ const i=list.findIndex(p=>p.id===id),p=list[i];if(!p)return;
+ if(!sheet.classList.contains('on'))last=document.activeElement;
+ const tools=p.tl.length?p.tl.map(([n,q])=>`<span class="tool${q?' q':''}">${esc(n)}${q?' · to confirm':''}</span>`).join(''):'<span class="tool q">To confirm</span>';
+ const m=[["Category",CN[p.c]],["Year",p.yr],["Industry",p.ind],["Client",p.cl],["My role",p.r,1],["Deliverables",p.dv,1]].filter(x=>x[1]);
+ panel.innerHTML=`<div class="ptop"><small>${esc(CN[p.c])} · ${i+1} of ${list.length}</small><div class="pnav"><button type="button" id="pprev" aria-label="Previous project">←</button><button type="button" id="pnext" aria-label="Next project">→</button><button type="button" id="pclose">Close</button></div></div>
+ <h3 id="ptitle">${esc(p.t)}</h3><p class="pd">${esc(p.d)}</p>
+ ${p.part&&BURL[p.part]?`<p class="plink"><a class="btn ghost" href="${BURL[p.part]}">Part of the ${esc(p.part)} case study ${ext}</a></p>`:''}
+ <div class="pmeta">${m.map(([h,v,w])=>`<div${w?' class="w2"':''}><h4>${h}</h4><p>${esc(v)}</p></div>`).join('')}<div class="w2"><h4>Software and tools</h4><p>${tools}</p></div></div>
+ <div class="gal">${p.img.map(k=>`<img src="${src(p,k)}" alt="${esc(p.t)}" loading="lazy">`).join('')}</div>`;
+ sheet.classList.add('on');sheet.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';panel.scrollTop=0;
+ document.getElementById('pclose').onclick=shut;
+ document.getElementById('pprev').onclick=()=>open(list[(i-1+list.length)%list.length].id);
+ document.getElementById('pnext').onclick=()=>open(list[(i+1)%list.length].id);
+ document.getElementById('pclose').focus();
+};
+const shut=()=>{sheet.classList.remove('on');sheet.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';last&&last.focus&&last.focus()};
+/*no detail page in Featured Works (Pavi)*/void grid.addEventListener('click',e=>{const c=e.target.closest('.work');if(c&&0)open(c.dataset.id)});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();open(o.dataset.open)}});
+document.getElementById('scrim').onclick=shut;
+document.addEventListener('keydown',e=>{if(!sheet.classList.contains('on'))return;if(e.key==='Escape')shut();if(e.key==='ArrowRight')document.getElementById('pnext').click();if(e.key==='ArrowLeft')document.getElementById('pprev').click()});
+
+/* contact form: no sending service is connected, so it never pretends to send */
+const form=document.getElementById('cform'),fs=document.getElementById('fstat');
+form.addEventListener('submit',e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ if(!v('f-name')||!v('f-email')||!v('f-msg')){fs.className='fstat on';fs.textContent='Please add your name, email and message.';return}
+ const mail=`mailto:pavithrablackink@gmail.com?subject=${encodeURIComponent(v('f-subject')||'Portfolio enquiry')}&body=${encodeURIComponent(v('f-msg')+'\n\n'+v('f-name')+' · '+v('f-email'))}`;
+ fs.className='fstat on';
+ fs.innerHTML=`Your email app should now open with this message ready to send. If it doesn't, <a href="${mail}">try again</a> or write to pavithrablackink@gmail.com.`;
+ location.href=mail;
+});
+}
+</script>
+<script>
+(()=>{const g=document.getElementById('brands');if(!g||!('IntersectionObserver' in window))return;
+g.classList.add('fx');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.style.transitionDelay=(t.dataset.d||0)+'ms';t.classList.add('in');io.unobserve(t)}}),{threshold:.15});
+g.querySelectorAll('.ctile').forEach((t,i)=>{t.dataset.d=(i%2)*140;io.observe(t)})})();
+</script>
+<script>(function(){var g=document.getElementById("worksGrid");if(!g)return;var R=4,G=18;function fit(el){if(getComputedStyle(el).display=="none")return;el.style.gridRowEnd="auto";var h=el.getBoundingClientRect().height;el.style.gridRowEnd="span "+Math.max(1,Math.ceil((h+G)/R));}function all(){[].forEach.call(g.children,fit);}var ro=new ResizeObserver(function(es){es.forEach(function(e){fit(e.target)})});function watch(){[].forEach.call(g.children,function(c){if(!c._mo){c._mo=1;ro.observe(c);c.querySelectorAll("img").forEach(function(i){i.addEventListener("load",function(){fit(c)})})}});all();}new MutationObserver(watch).observe(g,{childList:true});addEventListener("resize",all);addEventListener("load",all);watch();})();</script><script>
+/* Download CV: inside the Claude viewer, plain download links are blocked, so save through the downloads capability; elsewhere (e.g. Framer) the normal link works. */
+(()=>{let blob=null,dl=null;const F='Pavithra-Biju-CV.pdf';
+fetch('cv/'+F).then(r=>r.ok?r.blob():null).then(b=>blob=b).catch(()=>{});
+if(window.claude&&claude.use)claude.use('downloads').then(n=>dl=n).catch(()=>{});
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-cv]');if(!a||!dl)return;e.preventDefault();
+ try{const b=blob||await fetch('cv/'+F).then(r=>r.blob());await dl.save({filename:F,data:b})}catch(err){if(err&&err.code==='declined')return;location.href=a.href}});
+})();
+</script>
+</body>
+</html>

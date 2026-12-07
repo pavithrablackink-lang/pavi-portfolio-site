@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cables House Design Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet, premium studio landing page after Pavi's reference: white, airy, large rounded imagery
+   IDEA a property-style landing page where the "listings" are the work: hero image, card rows, split panels
+   PICTURE the real booth photo full width under the logo and headline; real artwork everywhere, uncropped in galleries
+   COLOUR white ground, all text Cables House blue #1f3f9a, blue pill buttons, square image boxes; night #0c0d10
+   TYPE Inter Tight 500 headings, Inter body
+   LAYOUT logo nav; headline left + note right; wide hero; heading-left/text-right section heads; card rows; split panels */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0d10);--ink:light-dark(#1f3f9a,#a9bdff);--mut:light-dark(#4f69b3,#7f98e0);--card:light-dark(#f4f5f7,#16181d);--line:light-dark(#e6e8ec,#23262d);--blue:light-dark(#1f3f9a,#8aa6ff);--btn:light-dark(#1f3f9a,#a9bdff);--btx:light-dark(#fff,#0c0d10);--red:#1f3f9a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.s{border-bottom-color:var(--line)}
+.top .w{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:block;flex:none;background:#fff;border-radius:0;padding:4px 6px}
+.logo img{height:40px;width:auto}
+.nav{display:flex;gap:2px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;padding:8px 12px;border-radius:999px;font-size:14px;color:var(--mut);text-decoration:none;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--card);outline:none}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--btn);color:var(--btx);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;flex:none}
+.pill:hover{opacity:.88}
+.hero{padding-block:clamp(36px,6vw,80px) clamp(24px,3vw,40px)}
+.hl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hl .big{width:min(100%,440px);margin-bottom:12px}
+.hl .lg{margin:0 0 28px;font-size:15px;color:var(--mut);max-width:46ch}
+.hero h1{font-size:clamp(36px,5.2vw,64px)}
+.hl p{margin:0 0 8px;color:var(--mut);font-size:16px;max-width:42ch}
+.hl .pill{margin-top:20px}
+.hi{margin-top:clamp(28px,4vw,48px);border-radius:0;overflow:hidden;position:relative;aspect-ratio:2.2;background:var(--card)}
+.hi img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:kb 18s ease-out both}
+.hi .cap{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.92);color:#1f3f9a;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500}
+@keyframes kb{from{transform:scale(1.08)}to{transform:none}}
+.fu{animation:fu .9s cubic-bezier(.2,.7,.2,1) both}
+.fu.d1{animation-delay:.12s}.fu.d2{animation-delay:.24s}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sec{padding-block:clamp(48px,7vw,104px)}
+.sh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.sh h2{font-size:clamp(30px,4vw,48px)}
+.sh p{margin:0;color:var(--mut);max-width:44ch}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:clamp(48px,6vw,80px) 0 20px}
+.sub:first-of-type{margin-top:0}
+.sub h3{font-size:clamp(22px,2.6vw,30px)}
+.sub .n{font:500 14px "Inter Tight",sans-serif;color:var(--mut)}
+.lab{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap}
+.lab.cn{background:var(--red);color:#fff}
+.lab.ph{background:var(--card);border:1px solid var(--line)}
+.lab.ds{background:#1f3f9a;color:#fff}
+.row{display:flex;gap:16px;margin-bottom:16px}
+.row>figure{flex-basis:0;flex-shrink:1}
+figure{margin:0}
+.fr{position:relative;display:block;width:100%;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--card);cursor:zoom-in}
+.fr:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fr img{width:100%;height:auto;opacity:0;transform:scale(1.03);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.fr img.ld{opacity:1;transform:none}
+.fr:hover img.ld{transform:scale(1.025)}
+.tag{position:absolute;left:12px;top:12px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:500;background:rgba(255,255,255,.94);color:#1f3f9a}
+.tag.cn{background:rgba(255,255,255,.94);color:#1f3f9a}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;line-height:1.35}
+figcaption span{color:var(--mut);white-space:nowrap}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:stretch}
+.panel{background:var(--card);border-radius:0;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.panel h4{font:500 22px/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.panel p{margin:0;color:var(--mut);font-size:15px}
+.panel ul{list-style:none;margin:0;padding:0;font-size:15px}
+.panel li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.panel li span{color:var(--mut)}
+.stage{background:var(--card);border-radius:0;display:grid;place-items:center;padding:clamp(20px,4vw,48px)}
+.stage figure{width:min(100%,440px)}
+.stage .fr{box-shadow:0 24px 48px -20px rgba(17,19,24,.45);border-radius:0}
+.alt{background:var(--card)}
+.alt .fr{background:var(--bg)}
+.alt .panel{background:var(--bg)}
+.more{display:grid;gap:clamp(40px,5vw,64px)}
+.more h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:18px}
+.foot{border-top:1px solid var(--line);padding-block:40px}
+.foot .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--mut);font-size:14px}
+.foot .logo img{height:34px}
+.duo{display:flex;gap:0;background:var(--card);border-radius:0;overflow:hidden}
+.duo .fr{border-radius:0;flex:1 1 0}
+#g-vehicle,#g-signage{max-width:900px}
+.ch2{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.ch2 h3{margin:0!important}
+.ch2 .bsub{margin:4px 0 0;color:var(--mut);font-size:15px}
+.ssub{margin:-6px 0 16px;color:var(--mut);font-size:15px}
+.ch2>div:first-child{min-width:0}
+.cnt{margin:0;color:var(--mut)}
+.cnt b{font:500 clamp(30px,4vw,48px)/1 "Inter Tight",sans-serif;color:var(--ink);margin-right:8px;letter-spacing:-.02em}
+.ph2{font-size:clamp(30px,4vw,48px)}
+.arr{display:flex;gap:8px}
+.arr button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.arr button:hover,.arr button:focus-visible{background:var(--card);outline:none}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.car::-webkit-scrollbar{display:none}
+.car:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.car figure{flex:none;height:clamp(320px,46vw,560px);scroll-snap-align:start;min-width:0}
+.car .fr{height:100%}
+.car .fr img{height:100%;width:auto;max-width:none}
+@media(max-width:600px){.car figure{height:min(70vh,440px)}}
+.vid{margin:16px 0}
+.vf{position:relative;border-radius:0;overflow:hidden;background:#05070d}
+.vf video{display:block;width:100%;height:auto}
+.vf .tag{pointer-events:none}
+.stage.sq figure{width:min(100%,520px)}
+.split+.split,.vid+.split{margin-top:16px}
+.stage.sq{margin-bottom:16px}
+.lbx{position:fixed;inset:0;z-index:50;background:rgba(8,9,12,.95);display:grid;grid-template-rows:minmax(0,1fr) auto;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.lbx.on{opacity:1;pointer-events:auto}
+.lbx .im{display:grid;place-items:center;padding:60px 76px 8px;min-height:0}
+.lbx img{max-height:100%;max-width:100%;object-fit:contain;border-radius:0;transform:scale(.97);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.lbx.on img{transform:none}
+.lbx .cap{color:#eceef3;text-align:center;padding:12px 16px 22px;font-size:15px}
+.lbx .cap span{display:inline-block;margin-left:10px;padding:4px 10px;border-radius:999px;background:#fff;color:#1f3f9a;font-size:13px}
+.lbx .cap span.cn{background:var(--red);color:#fff}
+.lbx button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lbx button:hover,.lbx button:focus-visible{background:rgba(255,255,255,.2);outline:none}
+.lbx .x{top:12px;right:12px}.lbx .pv{left:12px;top:50%;translate:0 -50%}.lbx .nx{right:12px;top:50%;translate:0 -50%}
+@media(max-width:900px){.nav{display:none}.top .w{justify-content:space-between}.hl,.sh{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.logo img{height:32px}.top .pill{height:40px;padding:0 16px}.hi{aspect-ratio:4/3}.row{flex-wrap:wrap;gap:12px;margin-bottom:12px}.row>figure{flex-basis:100%!important}.row.sm>figure{flex-basis:calc(50% - 6px)!important}.row.sm figcaption{font-size:13px}.row.sm figcaption span{display:none}.lbx .im{padding:64px 8px 8px}.lbx .pv,.lbx .nx{top:auto;bottom:10px;translate:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.fr img{opacity:1;transform:none}}
+</style>
+<style id="pb-dark">:root{color-scheme:dark}
+#g-web figure{height:auto!important;width:100%;flex:1 1 100%}
+#g-web .fr{height:auto}
+#g-web .fr img{width:100%!important;height:auto!important;max-width:100%!important}
+#web .arr{display:none}
+.pb-back{position:fixed;left:16px;bottom:16px;z-index:9999;font:600 13px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.22);padding:12px 16px;border-radius:99px;text-decoration:none;backdrop-filter:blur(8px)}.pb-back:hover{border-color:#ffb066;color:#ffb066}</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="w">
+    <a class="logo" href="#start" aria-label="Cables House, back to top"><img src="img/logo-wide.png" width="402" height="91" alt="Cables House Wires and Cables Trading LLC logo"></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#intersec">Exhibition</a><a href="#social">Social media</a><a href="#products">Product posters</a><a href="#vehicle">Vehicle branding</a><a href="#signage">Signage</a><a href="#branding">Stationery</a><a href="#motion">Logo motion</a><a href="#web">Banners</a>
+    </nav>
+    <a class="pill" href="#intersec">View work</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="start">
+  <div class="w">
+    <div class="hl">
+      <div class="fu">
+        <img class="big" src="img/logo-wide.png" width="402" height="91" alt="Cables House logo">
+        <p class="lg">Logo design: the Cables House bilingual logo, in English and Arabic.</p>
+        <h1>Exhibition, social media and brand design for Cables House</h1>
+      </div>
+      <div class="fu d1">
+        <p>Cables House is an ISO-certified cable company: a Dubai-based cable distributor, independent stockist, manufacturer and supplier of cables and accessories.</p>
+        <a class="pill" href="#intersec">Intersec 2026 &#8595;</a>
+      </div>
+    </div>
+    <div class="hi fu d2"><img src="img/booth-photo-2.jpg" alt="Cables House stand 2-F21 at Intersec 2026, Dubai World Trade Centre"><span class="cap">Intersec 2026, actual booth</span></div>
+  </div>
+</section>
+
+<section class="sec" id="intersec" style="padding-top:clamp(32px,4vw,56px)">
+  <div class="w">
+    <div class="sh">
+      <h2>Intersec Exhibition: exhibition design &amp; visual communication</h2>
+      <p>Intersec 2026, Dubai World Trade Centre.</p>
+    </div>
+
+    <div class="sub"><span class="n">01</span><h3>Proposed 3D concept</h3></div>
+    <div id="g-concept"></div>
+
+    <div class="sub"><span class="n">02</span><h3>Original booth</h3><span class="lab ph">Actual exhibition photographs</span></div>
+    <div id="g-booth"></div>
+
+    <div class="sub"><span class="n">03</span><h3>Backdrop design</h3></div>
+    <div class="stage sq" id="g-backdrop"></div>
+    <div class="sub"><h3>10+ Outdoor LED videos</h3></div>
+    <figure class="vid"><div class="vf"><video src="img/led-screen.mp4" poster="img/led-screen-poster.jpg" width="1920" height="640" muted loop playsinline autoplay controls preload="metadata"></video></div></figure>
+  </div>
+</section>
+
+<section class="sec alt" id="social">
+  <div class="w">
+    <div class="sh">
+      <h2>80+ Social media &amp; festive creatives</h2>
+      <p>Instagram and Facebook posts for brand moments and festivals.</p>
+    </div>
+    <div id="g-social"></div>
+  </div>
+</section>
+
+<section class="sec" id="products">
+  <div class="w">
+    <div class="sh"><h2>100+ Product posters</h2></div>
+    <div id="g-prod"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="w more">
+    <div id="motion"><h3>Logo motion graphics</h3><figure class="vid"><div class="vf"><video src="img/logo-reveal.mp4" poster="img/logo-reveal-poster.jpg" width="1920" height="1080" muted loop playsinline controls preload="metadata"></video><span class="tag">Video</span></div></figure></div>
+    <div id="vehicle"><h3>5+ Vehicle branding</h3><div id="g-vehicle"></div></div>
+    <div id="signage"><h3>Showroom signage</h3><div id="g-signage"></div></div>
+    <div id="branding"><h3>Stationery</h3><p class="ssub">Mugs, polythene covers, T-shirts, gift boxes and more</p><div id="g-branding"></div></div>
+    <div id="web"><div class="ch2"><div><h3>Banners</h3><p class="bsub">Facebook, LinkedIn, email marketing and reach</p></div><div class="arr"><button type="button" data-c="g-web" data-d="-1" aria-label="Previous banner">&#x2039;</button><button type="button" data-c="g-web" data-d="1" aria-label="Next banner">&#x203A;</button></div></div><div class="car" id="g-web" tabindex="0" aria-label="Banners, swipe to browse"></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="w"><a class="logo" href="#start" aria-label="Back to top"><img src="img/logo-wide.png" width="402" height="91" alt="Cables House logo"></a><span>Graphic design portfolio, Cables House work</span></div>
+</footer>
+
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="im"><img id="lbi" alt=""></div>
+  <div class="cap" id="lbc"></div>
+  <button class="x" id="lbx-x" aria-label="Close">&#x2715;</button>
+  <button class="pv" id="lbx-p" aria-label="Previous">&#x2039;</button>
+  <button class="nx" id="lbx-n" aria-label="Next">&#x203A;</button>
+</div>
+
+<script>
+{
+const I=(f,w,h,t,m,k)=>({f,w,h,t,m:m||'',k:k||''});
+const G={
+  concept:[{it:[I('booth-concept-hall',2400,1500,'Booth in exhibition hall','3/4 front view','cn'),I('booth-concept-flat',2200,1238,'Booth structure and wall graphics','Studio view','cn')]}],
+  booth:[{it:[I('booth-photo-1',2400,1600,'Aisle view','Stand 2-F21','ph'),I('booth-photo-2',2400,1600,'Front view with team','Stand 2-F21','ph'),I('booth-photo-3',2400,1600,'Corner view with counter','Stand 2-F21','ph')]}],
+  social:[
+    {it:[I('nine-years',1080,1440,'Powering 9 Years','Anniversary'),{pair:[I('onam-maveli',1080,1440,'Happy Onam, Maveli'),I('onam-van',1080,1440,'Happy Onam, branded van')],w:2160,h:1440,t:'Happy Onam',m:'Two-post set'},I('intersec-poster',1414,2000,'Intersec 2026 invitation poster')]},
+    {sm:1,it:[I('ramadan',1600,1600,'Ramadan Kareem','Festive'),I('vishu',1600,1600,'Vishu','Festive'),I('easter',1600,1600,'Happy Easter','Festive')]},
+    {sm:1,it:[I('earth-day',1600,1600,'Earth Day','Global day'),I('ig-environment-day',1600,1600,'World Environment Day','Global day'),I('labour-day',1600,1600,'Labour Day','Global day'),I('fun-at-work',1600,1600,'Fun at Work Day','Global day')]}],
+  vehicle:[{it:[I('van',1600,1200,'Van stickering and design','Delivery van')]}],
+  signage:[{it:[I('storefront',1360,727,'Showroom signage board','Storefront')]}],
+  branding:[{it:[I('mug',2000,1325,'Branded mug','Merchandise'),I('bag',1254,1254,'Branded carry bag','Packaging')]}],
+};
+const poster=I('intersec-poster',1414,2000,'Intersec 2026 invitation poster','Print and social');
+const TAG={cn:'Proposed 3D concept',ph:'Photograph'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=x=>`<button class="fr" type="button" data-k="${x.k}" aria-label="View larger: ${esc(x.t)}"><img src="img/${x.f}.jpg" width="${x.w}" height="${x.h}" alt="${esc(x.t)}" loading="lazy" decoding="async"></button>`;
+const fig=(x,grow)=>x.pair?`<figure style="flex-grow:${(x.w/x.h).toFixed(4)}"><div class="duo">${x.pair.map(btn).join('')}</div></figure>`:`<figure${grow?` style="flex-grow:${(x.w/x.h).toFixed(4)}"`:''}><button class="fr" type="button" data-k="${x.k}" aria-label="View larger: ${esc(x.t)}"><img src="img/${x.f}.jpg" width="${x.w}" height="${x.h}" alt="${esc(x.t)}" loading="lazy" decoding="async"></button></figure>`;
+const rows=a=>a.map(r=>`<div class="row${r.sm?' sm':''}">${r.it.map(x=>fig(x,1)).join('')}</div>`).join('');
+const PROD=[I('ig-cat6a-outdoor',1600,1600,'Cat6A U/UTP outdoor cable'),I('ig-rg58-coaxial',1440,1440,'RG58 coaxial cable'),I('ig-knx-cable',1440,1440,'LSZH KNX cable'),I('ig-patch-panels',1440,1440,'Ethernet patch panels'),I('fb-armoured-fibre',1080,1440,'Metallic armoured fibre optic cable'),I('fb-singlemode-fibre',1080,1440,'Single-mode fibre optic cable'),I('fb-cat7',1080,1440,'Category LAN cables, Cat7'),I('fb-control-cable',1080,1440,'Flexible industrial control cable'),I('fb-multimedia-cable',1080,1440,'Multimedia control cable'),I('fb-fire-alarm',1080,1440,'Fire alarm cable')];
+const WEB=[I('web-banner',1920,550,'Strategic Partner to 50+ Global Brands')];
+const cfig=x=>`<figure style="aspect-ratio:${x.w}/${x.h}">${btn(x)}</figure>`;
+document.getElementById('g-web').innerHTML=WEB.map(cfig).join('');
+document.getElementById('g-prod').innerHTML=rows([{sm:1,it:PROD.slice(0,4)}]);
+for(const k in G)document.getElementById('g-'+k).innerHTML=rows(G[k]);
+document.getElementById('g-backdrop').innerHTML=fig(I('backdrop-print',2058,2058,'Booth backdrop print artwork','300 × 300 cm'),0);
+
+const imgs=[...document.querySelectorAll('.fr img')];
+imgs.forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('ld');else{im.addEventListener('load',()=>im.classList.add('ld'));im.addEventListener('error',()=>im.classList.add('ld'))}});
+
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.pause();v.removeAttribute('autoplay')});
+const step=(car,d)=>{const fs=[...car.children],x=car.scrollLeft;let t=d>0?fs.find(f=>f.offsetLeft-car.offsetLeft>x+4):[...fs].reverse().find(f=>f.offsetLeft-car.offsetLeft<x-4);if(t)car.scrollTo({left:t.offsetLeft-car.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.querySelectorAll('.arr button').forEach(b=>b.addEventListener('click',()=>step(document.getElementById(b.dataset.c),+b.dataset.d)));
+document.querySelectorAll('.car').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(c,1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(c,-1)}}));
+const top=document.getElementById('top');
+const onS=()=>top.classList.toggle('s',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
+
+const L=document.getElementById('lbx'),LI=document.getElementById('lbi'),LC=document.getElementById('lbc');
+const btns=[...document.querySelectorAll('.fr')];
+let cur=0,last=null;
+const show=i=>{cur=(i+btns.length)%btns.length;const b=btns[cur],im=b.querySelector('img'),k=b.dataset.k;LI.src=im.src;LI.alt=im.alt;LC.textContent=im.alt;if(k){const s=document.createElement('span');s.className=k;s.textContent=TAG[k];LC.appendChild(s)}};
+const open=i=>{last=document.activeElement;show(i);L.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx-x').focus()};
+const close=()=>{L.classList.remove('on');document.body.style.overflow='';if(last)last.focus()};
+btns.forEach((b,i)=>b.addEventListener('click',()=>open(i)));
+document.getElementById('lbx-x').addEventListener('click',close);
+document.getElementById('lbx-p').addEventListener('click',()=>show(cur-1));
+document.getElementById('lbx-n').addEventListener('click',()=>show(cur+1));
+L.addEventListener('click',e=>{if(e.target===L||e.target.classList.contains('im'))close()});
+document.addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1)});
+}
+</script>
+<a class="pb-back" href="../../index.html#worked-for">&larr; Back to portfolio</a>
+</body>
+</html>

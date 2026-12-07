@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cablexx Logo Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a designer's process board: quiet, precise, three plates only
+   IDEA   the sketchbook page beside the finished vector, then the upscaled mark and its colour card
+   PICTURE pencil sketch study on a dot grid, clean vector with construction circles, before/after upscale slider
+   COLOUR sampled from the logo: navy #002B68, signal blue #005EA1, white, frame greys; paper #F4F2EE for the sketch
+   TYPE   Montserrat for display, Inter for text
+   LAYOUT one centred board; plates full width; colour swatches in a row, stacking on phones */
+:root{color-scheme:light;--n:#002B68;--nd:#001A42;--b:#005EA1;--paper:#F4F2EE;--pearl:#EEF1F5;--ink:#0B1626;--mut:#55606F}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:#07101F;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-family:Montserrat,Inter,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.board{max-width:1200px;margin:0 auto;background:#fff;box-shadow:0 0 90px rgba(0,0,0,.45)}
+.pad{padding:clamp(32px,5vw,72px) max(4.5vw,16px)}
+.pill{display:inline-block;background:var(--n);color:#fff;font:700 12px Montserrat,sans-serif;padding:5px 12px;border-radius:6px;margin-bottom:14px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.head h2{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+.head p{margin:0;max-width:42ch;color:var(--mut);font-size:15px}
+.top{background:#fff;color:var(--ink);padding:clamp(48px,8vw,110px) max(4.5vw,16px) clamp(36px,5vw,64px);border-bottom:1px solid #E3E8EF}
+.top h1{font-size:clamp(40px,7vw,84px);font-weight:800;letter-spacing:-.03em}
+.top{display:grid;justify-items:start;text-align:left;gap:clamp(28px,4vw,48px)}
+.brief{max-width:720px}
+.brief p{margin:14px 0 0;max-width:52ch;color:var(--mut);font-size:17px}
+.hl{width:min(860px,100%)}
+.top h1{font-size:clamp(28px,3.4vw,40px)!important;color:var(--n)}
+.top h1 span{display:block;font-size:clamp(16px,2vw,24px);font-weight:600;letter-spacing:-.01em;color:#CFE0F5;margin-top:10px}
+/* sketch */
+.paper{background:var(--paper)}
+.plates{display:grid;gap:clamp(12px,2vw,20px)}
+.pl{position:relative;background:#FBFAF7;border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 20px 40px -30px rgba(40,30,10,.35);padding:clamp(8px,2vw,20px)}
+.pl.v{background:#fff}
+.plate{display:block;width:100%;height:auto}
+.sk-img{padding:0;overflow:hidden}.sk-img img{width:100%}
+.pl b{position:absolute;left:14px;top:12px;font:600 13px Montserrat,sans-serif;color:var(--mut)}
+.arrow{justify-self:center;color:#9AA3AE;font:600 22px Montserrat,sans-serif;line-height:1}
+.ht{opacity:1;transition:opacity 1.4s .6s}
+.dr{stroke-dasharray:1;stroke-dashoffset:0}
+.js .dr{stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.3,.6,.2,1)}
+.js .ht{opacity:0}
+.js .live .dr{stroke-dashoffset:0}
+.js .live .ht{opacity:1}
+.small{font-size:13px;color:var(--mut);margin:14px 0 0}
+/* compare */
+.cmp{position:relative;border-radius:12px;overflow:hidden;background:var(--pearl);aspect-ratio:2/1;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%}
+.cmp .before{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,43,104,.25);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--n);color:#fff;display:grid;place-items:center;font:700 14px Montserrat,sans-serif;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible~.line .knob{outline:3px solid var(--b);outline-offset:3px}
+.tags{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font:600 13px Montserrat,sans-serif;color:var(--mut)}
+.tags span:last-child{color:var(--n);text-align:right}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px);margin-top:clamp(16px,2.4vw,24px)}
+.duo div{border-radius:12px;padding:8%;display:grid;place-items:center}
+/* colour */
+.info{background:var(--pearl)}
+section.info{display:block}
+.info>div{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "s" "th";row-gap:22px;column-gap:clamp(24px,4vw,56px);align-content:start}
+.info .pill{grid-area:p;justify-self:start}.info .sws{grid-area:s;align-self:start}.info .share{grid-area:sh;margin-top:0}.info .lg{grid-area:lg}.info .cr{grid-area:cr}.info .theory{grid-area:th;margin:0;align-self:start;font-size:16px}
+@media(max-width:860px){.info>div{grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "s" "th"}.info .share{margin-top:22px}}
+
+.info{background:var(--pearl);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sw i{display:block;aspect-ratio:3/4;border-radius:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw b{display:block;font:700 13px Montserrat,sans-serif;margin-top:10px;line-height:1.2}
+.sw small{display:block;font-size:12px;color:var(--b);font-weight:600;margin:2px 0 6px}
+.sw code{display:block;font:500 12px/1.5 Inter,sans-serif;color:var(--mut)}
+.sw code:first-of-type{color:var(--ink);font-weight:600}
+.share{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:22px 0 8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.share i{background:var(--c);width:var(--v)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut)}
+.lg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.cr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.cr div{border-radius:10px;padding:14px 12px;background:var(--bg);color:var(--fg)}
+.cr b{display:block;font:800 30px/1 Montserrat,sans-serif}
+.cr span{display:block;font-size:12px;margin-top:8px;opacity:.85}
+.theory{margin:16px 0 0;font-size:14px;color:var(--mut)}
+
+.sws{grid-template-columns:repeat(5,minmax(0,1fr))}
+footer{background:var(--n);color:#CFE0F5;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:18px max(4.5vw,16px);font-size:13px}
+footer b{font:800 20px Montserrat,sans-serif;color:#fff;letter-spacing:-.01em}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.js .dr{transition:none;stroke-dashoffset:0}.js .ht{opacity:1;transition:none}}
+@media(max-width:600px){
+ .duo{grid-template-columns:minmax(0,1fr)}
+ .info .sws{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+ .sw i{aspect-ratio:2/1}
+ .cr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cmp{aspect-ratio:1.6/1}
+}
+</style>
+<style id="pb-dark">/* dark version: same layout, dark ground */
+:root{color-scheme:dark;--paper:#141519;--pearl:#101216;--ink:#EEF1F5;--mut:#9BA4B0}
+body{background:#000}
+.board{background:#0b0c0f;box-shadow:none}
+.top{background:#0b0c0f;color:var(--ink);border-bottom-color:#22252b}
+.top h1{color:#fff!important}
+.pl{background:#17181c;box-shadow:none}
+.pl.v{background:#fff}
+.tags span:last-child{color:#8FBFFF}
+.sw b,.sw code:first-of-type{color:#EEF1F5}
+.sw small{color:#6FA8E8}
+.sec,.cr div{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.top .hl{background:#fff;border-radius:14px;padding:clamp(16px,3vw,36px) clamp(20px,3.5vw,44px)}
+.sk-img{background:#fff}
+/* header kept white as in the original (Pavi) */
+.top{background:#fff!important;color:#0B1626!important;border-bottom-color:#E3E8EF!important;--ink:#0B1626;--mut:#55606F}
+.top h1{color:var(--n)!important}
+.top .brief p,.top .tags{color:#55606F!important}
+.top .tags span:last-child{color:var(--n)!important}
+.top .hl{background:none!important;padding:0!important;border-radius:0!important}
+.pb-back{position:fixed;left:16px;bottom:16px;z-index:9999;font:600 13px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.22);padding:12px 16px;border-radius:99px;text-decoration:none;backdrop-filter:blur(8px)}.pb-back:hover{border-color:#ffb066;color:#ffb066}</style>
+</head>
+<body>
+<div class="board">
+<header class="top"><img class="hl" src="img/cablexx-wordmark.svg" alt="Cablexx logo" width="1840" height="308"><div class="brief"><h1>Logo building</h1><p>Cablexx is a leading cable brand in the UAE&#8217;s structured cable industry.</p></div></header>
+
+<section class="pad paper" aria-labelledby="h-sk">
+ <div class="head rv"><div><span class="pill">Logo sketch</span><h2 id="h-sk">From pencil to vector</h2></div><p>Hand sketch on the grid, carried through to the final vector and its construction circles.</p></div>
+ <div class="plates live" id="plates">
+  <div class="pl rv sk-img"><img src="img/sketch-to-vector.jpg" alt="Cablexx logo development: pencil sketch on a grid above the final vector with construction circles" width="2880" height="1440"></div>
+ </div>
+</section>
+
+<section class="pad info" aria-label="Brand colour theory">
+ <div class="rv">
+  <span class="pill">Brand colour theory</span>
+  <div class="sws" id="sws"></div>
+  <p class="theory">Navy and signal blue are analogous, 10° apart on the wheel. Values sampled from the logo file; CMYK is a direct conversion, so proof before print.</p>
+ </div>
+</section>
+<footer><b>CABLEXX</b><span>Logo development &amp; brand identity</span></footer>
+</div>
+<script>
+{
+const d=document,root=d.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+root.classList.add('js');
+// colour data, sampled from the logo file
+const C=[
+ {n:'Cablexx Navy',r:'Primary · lettering',h:'#002B68',rgb:'0 43 104',cmyk:'100 59 0 59',s:15.6},
+ {n:'Signal Blue',r:'Accent · first X',h:'#005EA1',rgb:'0 94 161',cmyk:'100 42 0 37',s:2.5},
+ {n:'White',r:'Ground',h:'#FFFFFF',rgb:'255 255 255',cmyk:'0 0 0 0',s:67.2},
+ {n:'Frame Light',r:'Neutral · bevel',h:'#D1D1D1',rgb:'209 209 209',cmyk:'0 0 0 18',s:6.0},
+ {n:'Frame Grey',r:'Neutral · shadow',h:'#797979',rgb:'121 121 121',cmyk:'0 0 0 53',s:8.7}
+];
+d.getElementById('sws').innerHTML=C.map(c=>`<div class="sw"><i style="--c:${c.h}"></i><b>${c.n}</b><small>${c.r}</small><code>${c.h}</code><code>RGB ${c.rgb}</code><code>CMYK ${c.cmyk}</code></div>`).join('');
+
+
+
+
+
+const plates=d.getElementById('plates');
+const rvs=[...d.querySelectorAll('.rv')];
+if('IntersectionObserver' in window&&!reduce){
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.06});
+ rvs.forEach(el=>io.observe(el));
+ const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){plates.classList.add('live');io2.disconnect()}})},{threshold:.25});
+ io2.observe(plates);
+}else{rvs.forEach(el=>el.classList.add('in'));plates.classList.add('live')}
+}
+</script>
+<a class="pb-back" href="../../index.html#worked-for">&larr; Back to portfolio</a>
+</body>
+</html>
