@@ -408,7 +408,7 @@ html,body{overflow-x:clip}
           <li data-e>Book and publication design with Bookoram Publications, Kerala</li>
         </ul>
       </article>
-      <a class="btn cvbtn" data-cv href="cv/Pavithra-Biju-CV.pdf" download="Pavithra-Biju-CV.pdf" target="_blank" rel="noopener">Download CV <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v8M2.5 5.5 6 9l3.5-3.5M1.5 11h9"/></svg></a>
+      <a class="btn cvbtn" data-cv href="cv/Pavithra_Biju_Graphic_Designer.pdf" download="Pavithra_Biju_Graphic_Designer.pdf" target="_blank" rel="noopener">Download CV <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v8M2.5 5.5 6 9l3.5-3.5M1.5 11h9"/></svg></a>
     </section>
 
     <section id="skills" class="skills">
@@ -474,7 +474,7 @@ html,body{overflow-x:clip}
           <div><dt>Email</dt><dd><a href="mailto:pavithrablackink@gmail.com">pavithrablackink@gmail.com</a></dd></div>
           <div><dt>Phone</dt><dd><a href="tel:+971552895321">+971 55 289 5321</a></dd></div>
           <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/pavithra-biju-blackink-/" target="_blank" rel="noopener">linkedin.com/in/pavithra-biju-blackink-</a></dd></div>
-          <div><dt>CV</dt><dd><a data-cv href="cv/Pavithra-Biju-CV.pdf" download="Pavithra-Biju-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></dd></div>
+          <div><dt>CV</dt><dd><a data-cv href="cv/Pavithra_Biju_Graphic_Designer.pdf" download="Pavithra_Biju_Graphic_Designer.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></dd></div>
         </dl>
       </div>
       <form id="cform" novalidate>
@@ -672,7 +672,7 @@ g.querySelectorAll('.ctile').forEach((t,i)=>{t.dataset.d=(i%2)*140;io.observe(t)
 </script>
 <script>(function(){var g=document.getElementById("worksGrid");if(!g)return;var R=4,G=18;function fit(el){if(getComputedStyle(el).display=="none")return;el.style.gridRowEnd="auto";var h=el.getBoundingClientRect().height;el.style.gridRowEnd="span "+Math.max(1,Math.ceil((h+G)/R));}function all(){[].forEach.call(g.children,fit);}var ro=new ResizeObserver(function(es){es.forEach(function(e){fit(e.target)})});function watch(){[].forEach.call(g.children,function(c){if(!c._mo){c._mo=1;ro.observe(c);c.querySelectorAll("img").forEach(function(i){i.addEventListener("load",function(){fit(c)})})}});all();}new MutationObserver(watch).observe(g,{childList:true});addEventListener("resize",all);addEventListener("load",all);watch();})();</script><script>
 /* Download CV: inside the Claude viewer, plain download links are blocked, so save through the downloads capability; elsewhere (e.g. Framer) the normal link works. */
-(()=>{let blob=null,dl=null;const F='Pavithra-Biju-CV.pdf';
+(()=>{let blob=null,dl=null;const F='Pavithra_Biju_Graphic_Designer.pdf';
 fetch('cv/'+F).then(r=>r.ok?r.blob():null).then(b=>blob=b).catch(()=>{});
 if(window.claude&&claude.use)claude.use('downloads').then(n=>dl=n).catch(()=>{});
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-cv]');if(!a||!dl)return;e.preventDefault();
