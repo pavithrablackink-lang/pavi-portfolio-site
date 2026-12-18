@@ -344,6 +344,27 @@ html,body{overflow-x:clip}
 #certifications{padding-bottom:12px!important}#certifications:has(.ctog[aria-expanded="false"]) h2{margin-bottom:0}main.col{padding-bottom:16px!important}
 .scue{grid-row:4;justify-self:start;display:inline-flex!important;align-items:center;gap:14px;justify-content:flex-start;max-width:none;width:auto;margin:18px 0 0;color:#fff;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}.scue:hover{color:var(--acc)}.scue b{height:34px}
 @media(min-width:900px){.hr .scue{margin-left:calc(100% - 360px)}}@media(max-width:899px){.scue{margin:0 0 8px}}
+
+/* creative scroll-to-works badge */
+.scue b{display:none}
+.scue{gap:16px!important;text-transform:none!important;letter-spacing:0!important}
+.sbadge{position:relative;width:96px;height:96px;flex:none;display:block}
+.sring{position:absolute;inset:0;width:100%;height:100%;animation:sspin 14s linear infinite;overflow:visible}
+.sring text{font:700 10px/1 "Inter Tight",sans-serif;fill:#fff}
+.sdot{position:absolute;inset:24px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,170,90,.55);animation:spulse 2.4s ease-out infinite;transition:transform .3s,background .3s}
+.sdot svg{width:22px;height:22px;fill:none;stroke:#000;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:sbob 1.6s ease-in-out infinite}
+.slab{display:flex;flex-direction:column;gap:4px}
+.slab>span{font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.slab small{font-size:12px;color:var(--mute);letter-spacing:.02em}
+.scue:hover .sdot{transform:scale(1.1);background:#fff}
+.scue:hover .sring{animation-duration:5s}
+.scue:hover .slab>span{color:var(--acc)}
+.scue:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:999px}
+@keyframes sspin{to{transform:rotate(360deg)}}
+@keyframes sbob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@keyframes spulse{0%{box-shadow:0 0 0 0 rgba(255,170,90,.5)}80%,100%{box-shadow:0 0 0 14px rgba(255,170,90,0)}}
+@media(max-width:899px){.sbadge{width:80px;height:80px}.sdot{inset:20px}.sdot svg{width:18px;height:18px}.scue{margin:4px 0 12px!important}}
+@media(prefers-reduced-motion:reduce){.sring,.sdot,.sdot svg{animation:none}}
 </style>
 <style id="public-site">/* Public hosting copy: keep mobile nav links at full width, hide the private text-editing button */
 .nr .links a{flex:none}
@@ -373,7 +394,7 @@ html,body{overflow-x:clip}
       <p data-e>Design is evolving, and so am I. From mastering traditional creative tools to embracing AI, I combine human imagination with emerging technology to shape the future of visual communication.</p>
       <p class="spec" data-e>Packaging Design | Branding &amp; Identity | Social Media Design | Digital Marketing | AI Creative</p>
     </div>
-    <a class="scroll scue rise d2" href="#works"><span data-e>Scroll down for works</span><b></b></a>
+    <a class="scroll scue rise d2" href="#works" aria-label="Scroll down to my works"><span class="sbadge" aria-hidden="true"><svg class="sring" viewBox="0 0 100 100"><defs><path id="scirc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#scirc" startOffset="0" textLength="236" lengthAdjust="spacing">SCROLL DOWN ✦ FOR WORKS ✦ </textPath></text></svg><span class="sdot"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></span><span class="slab"><span data-e>Scroll down for works</span><small data-e>Packaging · Branding · Social · Print</small></span></a>
   </div>
 </header>
 
