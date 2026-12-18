@@ -329,6 +329,19 @@ html,body{overflow-x:clip}
 @media(min-width:900px){.hero .intro{grid-row:3}}
 .skills .skh{color:#fff!important}
 .cint{font-style:italic}
+
+/* edits 18 Dec: packaging 2 per row, cert toggle */
+.works .cat[data-k="pack"]{column-count:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;align-items:start}
+.works .cat[data-k="pack"] .work{margin:0!important}
+.works .cat[data-k="pack"] .work .pics img{max-width:100%!important;width:100%!important;max-height:none!important}
+@media(max-width:700px){.works .cat[data-k="pack"]{gap:18px 10px}}
+.ctog{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px}
+.ctog svg{width:.8em;height:.8em;fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.ctog[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ctog:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.pills[hidden],.cbody[hidden]{display:none!important}.stog{gap:8px}.stog svg{width:1.2em;height:1.2em}
+.sk:has(.stog){padding:16px 0}#skills{padding-bottom:16px!important}.skh .stog{color:inherit}.sk:has(.stog[aria-expanded="false"]) .skh{margin-bottom:0}
+#certifications{padding-bottom:12px!important}#certifications:has(.ctog[aria-expanded="false"]) h2{margin-bottom:0}main.col{padding-bottom:16px!important}
 </style>
 <style id="public-site">/* Public hosting copy: keep mobile nav links at full width, hide the private text-editing button */
 .nr .links a{flex:none}
@@ -414,26 +427,28 @@ html,body{overflow-x:clip}
     <section id="skills" class="skills">
       <h2 class="label" data-e>03. Skills &amp; Tools</h2>
       <div class="sk">
-        <h3 class="skh" data-e>Software</h3>
-        <ul class="pills"><li data-e>Adobe Illustrator</li><li data-e>Adobe Photoshop</li><li data-e>Adobe InDesign</li><li data-e>CorelDRAW</li><li data-e>Canva</li></ul>
+        <h3 class="skh"><button type="button" class="ctog stog" aria-expanded="false" aria-controls="skSw"><span data-e>Software</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <ul class="pills" id="skSw" hidden><li data-e>Adobe Illustrator</li><li data-e>Adobe Photoshop</li><li data-e>Adobe InDesign</li><li data-e>CorelDRAW</li><li data-e>Canva</li></ul>
       </div>
       <div class="sk">
-        <h3 class="skh" data-e>Design expertise</h3>
-        <ul class="pills"><li data-e>Brand Identity Design</li><li data-e>Logo Design</li><li data-e>Packaging Design</li><li data-e>Typography</li><li data-e>Print Production</li><li data-e>Editorial Layout</li><li data-e>Corporate Design</li><li data-e>Advertising Design</li><li data-e>Social Media Design</li><li data-e>Marketing Creatives</li></ul>
+        <h3 class="skh"><button type="button" class="ctog stog" aria-expanded="false" aria-controls="skDes"><span data-e>Design expertise</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <ul class="pills" id="skDes" hidden><li data-e>Brand Identity Design</li><li data-e>Logo Design</li><li data-e>Packaging Design</li><li data-e>Typography</li><li data-e>Print Production</li><li data-e>Editorial Layout</li><li data-e>Corporate Design</li><li data-e>Advertising Design</li><li data-e>Social Media Design</li><li data-e>Marketing Creatives</li></ul>
       </div>
       <div class="sk">
-        <h3 class="skh" data-e>Digital &amp; marketing</h3>
-        <ul class="pills"><li data-e>Digital Marketing Creatives</li><li data-e>Social Media Campaign Design</li><li data-e>Visual Communication</li><li data-e>Promotional Design</li><li data-e>Meta Ads (Facebook &amp; Instagram)</li><li data-e>Google Ads</li></ul>
+        <h3 class="skh"><button type="button" class="ctog stog" aria-expanded="false" aria-controls="skDig"><span data-e>Digital &amp; marketing</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <ul class="pills" id="skDig" hidden><li data-e>Digital Marketing Creatives</li><li data-e>Social Media Campaign Design</li><li data-e>Social Media Management</li><li data-e>Visual Communication</li><li data-e>Promotional Design</li><li data-e>Meta Ads (Facebook &amp; Instagram)</li><li data-e>Google Ads</li></ul>
       </div>
       <div class="sk ai">
-        <h3 class="skh" data-e>AI-assisted tools</h3>
-        <ul class="pills"><li data-e>ChatGPT</li><li data-e>Adobe Firefly</li><li data-e>Midjourney</li><li data-e>Gemini</li><li data-e>Claude</li><li data-e>Canva Magic Studio</li><li data-e>Ideogram</li><li data-e>Recraft</li><li data-e>Kittl</li><li data-e>Generative AI</li><li data-e>AI Video Generation</li><li data-e>AI Logo Animation</li><li data-e>AI Prompting</li></ul>
+        <h3 class="skh"><button type="button" class="ctog stog" aria-expanded="false" aria-controls="skAi"><span data-e>AI-assisted tools</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <ul class="pills" id="skAi" hidden><li data-e>ChatGPT</li><li data-e>Adobe Firefly</li><li data-e>Midjourney</li><li data-e>Gemini</li><li data-e>Claude</li><li data-e>Canva Magic Studio</li><li data-e>Ideogram</li><li data-e>Recraft</li><li data-e>Kittl</li><li data-e>Generative AI</li><li data-e>AI Video Generation</li><li data-e>AI Logo Animation</li><li data-e>AI Prompting</li></ul>
       </div>
     </section>
     <section id="certifications" class="certs">
-      <h2 class="label" data-e>04. Certifications</h2>
+      <h2 class="label"><button type="button" class="ctog" aria-expanded="false" aria-controls="certBody"><span data-e>04. Certifications</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+      <div id="certBody" class="cbody" hidden>
       <p class="cint" style="font-style:italic" data-e>Completed to upskill as a designer in AI-powered design and marketing workflows.</p>
         <ul class="clist"><li><b data-e>Claude 101</b><span data-e>Anthropic</span></li><li><b data-e>AI Fluency: Framework &amp; Foundations</b><span data-e>Anthropic</span></li><li><b data-e>One Million Prompters</b><span data-e>Dubai AI Initiative</span></li><li><b data-e>AI Essentials 2026</b><span data-e>Canva</span></li><li><b data-e>Introduction to Generative AI</b><span data-e>Google</span></li><li><b data-e>Introduction to AI</b><span data-e>University of Helsinki</span></li></ul>
+    </div>
     </section>
   </main>
   <aside class="side"></aside>
@@ -562,9 +577,9 @@ document.getElementById('brands').innerHTML=BR.map((b,i)=>{const h=b.url?`href="
 /* 05. Selected Works. Curated text comes from the Selected Works Curation board; tools marked q are still to confirm. */
 const CAT=[
 ["pack","Packaging Design"],["print","Corporate Print & Publications"],["social","Social Media Design"],["brand","Branding & Identity"],["mock","Mockups & Product Visualisation"],["digital","Digital Marketing & Advertising"],["ai","AI Creative Production"],["pencil","Pencil Art & Portraiture"],["illus","Paintings & Illustrations"]];
-const AR={cb2:1.5,cb1:1.077,lf2:1.655,lf3:1.655,lf1:1.752,cs1:1.664,cs2:.78,bc1:1,bc2:1.335,th2:1.5,th3:1.41,th1:1.699,gs1:1.472,gs2:.657,dl1:1.136,dl2:1.136,bl1:.707,bl2:.8,pp1:2,pp2:2};
+const AR={cb2c:1.727,cb2:1.5,cb1:1.077,lf2:1.655,lf3:1.655,lf1:1.752,cs1:1.664,cs2:.78,bc1:1,bc2:1.335,th2:1.5,th3:1.41,th1:1.699,gs1:1.472,gs2:.657,dl1:1.136,dl2:1.136,bl1:.707,bl2:.8,pp1:2,pp2:2};
 const W=[
-{id:"cocoa",c:"pack",t:"Cocoa Bliss Premium Chocolate Wrapper",tt:"Cocoa Bliss · Flow-wrap chocolate bar wrapper",img:["cb2","cb1"],row:1,d:"Flow-wrap packaging for Cocoa Bliss Premium Chocolate, a 20 g crunch bar from Golden Cocoa Foods Ltd. Glossy molten chocolate, almonds and a pink-centred bar sweep across a deep maroon wrapper, with a cream drip band and a back panel for ingredients, storage, nutrition, MRP 20 Taka and barcode.",r:"Packaging concept, wrapper layout, image compositing, typography, flat artwork with dimensions, product mockup.",tl:[["Adobe Illustrator",1],["Adobe Photoshop",1]],dv:"Flat wrapper artwork (W 28.93 in × H 26.38 in), front-of-pack mockup.",ind:"Food & confectionery"},
+{id:"cocoa",c:"pack",t:"Cocoa Bliss Premium Chocolate Wrapper",tt:"Cocoa Bliss · Flow-wrap chocolate bar wrapper",img:["cb2c","cb1"],row:1,d:"Flow-wrap packaging for Cocoa Bliss Premium Chocolate, a 20 g crunch bar from Golden Cocoa Foods Ltd. Glossy molten chocolate, almonds and a pink-centred bar sweep across a deep maroon wrapper, with a cream drip band and a back panel for ingredients, storage, nutrition, MRP 20 Taka and barcode.",r:"Packaging concept, wrapper layout, image compositing, typography, flat artwork with dimensions, product mockup.",tl:[["Adobe Illustrator",1],["Adobe Photoshop",1]],dv:"Flat wrapper artwork (W 28.93 in × H 26.38 in), front-of-pack mockup.",ind:"Food & confectionery"},
 {id:"leafly",c:"pack",t:"Leafly Fresh Salad Stand-up Pouch",tt:"Leafly · Stand-up pouch",img:["lf2","lf3","lf1"],d:"Stand-up pouch for Leafly Fresh Vegetable Mixed Salad by Vintaze Farm. Fresh greens, carrots and tomato frame a dark slate bowl shot on a leaf-green ground. The back carries product details, usage, storage, nutrition facts and barcode, and the mockups show the pouch front, back and in motion.",r:"Pouch layout front and back, food image compositing, information hierarchy, print artwork with guides, mockup presentation.",tl:[["Adobe Illustrator"],["Adobe Photoshop"]],dv:"Front and back pouch artwork with trim and bleed guides, front/back mockup, angled hero mockup.",ind:"Food"},
 {id:"neytra",c:"pack",t:"Neytra Caesar Salad Folding Carton",tt:"Neytra · Folding carton box",img:["cs1","cs2"],row:1,d:"Folding carton for Neytra Caesar Salad, 500 g, carrying the line ‘Purely green, purely good’. A burnt-orange patterned base, a large hero bowl, ingredient badges for carrot, pepper, cheese and lettuce, plus ISO and vegan seals. The dieline covers every panel, including nutrition facts, barcode and glue flaps.",r:"Carton design across all panels, dieline artwork, badge and icon design, typography, 3D box mockup.",tl:[["Adobe Illustrator",1],["Adobe Photoshop",1]],dv:"Full carton dieline with all panels, 3D box mockup.",ind:"Food"},
 {id:"butter",c:"pack",t:"Butter & Co. Butter Cookies Carton",tt:"Butter & Co. · Tuck-end cookie carton",img:["bc1","bc2"],row:1,d:"Carton for Butter & Co. butter cookies, ‘Handcrafted, baked with French butter, crisp & golden’. Warm amber wheat imagery, classic serif lettering and close-up cookies give a bakery-premium feel. The full dieline shows front, back, sides and tuck flaps, with ingredients, nutrition and barcode panels in place.",r:"Packaging concept, carton layout, typography, dieline artwork, 3D mockup.",tl:[["Adobe Illustrator",1],["Adobe Photoshop",1]],dv:"Carton dieline with all panels and tuck flaps, 3D box mockup.",ind:"Food & bakery"},
@@ -623,7 +638,7 @@ const draw=()=>{
  const cats=cur==='all'?CAT:CAT.filter(c=>c[0]===cur);
  grid.innerHTML=cats.map(([k,n])=>{const L=W.filter(p=>p.c===k);
   const head=`<div class="grp"><h3>${esc(n)}</h3><span>${L.length} ${L.length===1?'project':'projects'}</span>${CD[k]?`<p>${esc(CD[k])}</p>`:''}</div>`;
-  const nn=L.length;return head+`<div class="cat" style="--cc:${Math.min(3,nn)}">`+L.map(card).join('')+'</div>';}).join('');
+  const nn=L.length;return head+`<div class="cat" data-k="${k}" style="--cc:${Math.min(3,nn)}">`+L.map(card).join('')+'</div>';}).join('');
 };
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
 draw();
@@ -679,5 +694,6 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-cv]'
  try{const b=blob||await fetch('cv/'+F).then(r=>r.blob());await dl.save({filename:F,data:b})}catch(err){if(err&&err.code==='declined')return;location.href=a.href}});
 })();
 </script>
+<script>document.querySelectorAll('.ctog').forEach(function(b){var c=document.getElementById(b.getAttribute('aria-controls'));if(!c)return;b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));c.hidden=o;});});</script>
 </body>
 </html>
